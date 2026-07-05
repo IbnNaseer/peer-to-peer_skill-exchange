@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Environment files — never commit secrets
+.env
+
+# Angular build output
+skill-exchange/dist/
+skill-exchange/.angular/
+
+# Backend uploads folder (user-generated content)
+skill-exchange-backend/uploads/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

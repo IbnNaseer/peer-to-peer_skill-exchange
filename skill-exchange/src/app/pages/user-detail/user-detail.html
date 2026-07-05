@@ -1,0 +1,93 @@
+<div class="detail-container">
+
+  @if (isLoading) {
+    <div class="loading">Loading profile...</div>
+  }
+
+  @if (!isLoading && user) {
+    <div class="profile-top">
+      <div class="avatar" style="
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1e1e30;
+  flex-shrink: 0;
+  font-size: 4rem;
+">
+  @if (user.photo) {
+    <img [src]="user.photo" alt="{{ user.name }}" style="
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    "/>
+  } @else {
+    👤
+  }
+</div>
+      <div class="profile-info">
+        <h1>{{ user.name }}</h1>
+        <p class="bio">{{ user.bio || 'No bio yet' }}</p>
+        <div class="rating">⭐ {{ user.rating || 0 }} · {{ reviews.length }} reviews</div>
+        <div class="credits">🪙 1 credit per session</div>
+      </div>
+    </div>
+
+    <div class="skills-section">
+      <div class="skills-card">
+        <h2>Skills They Teach</h2>
+        <div class="skills-list">
+          @for (skill of user.skillsHave; track skill) {
+            <span class="skill-tag have">{{ skill }}</span>
+          }
+          @if (!user.skillsHave?.length) {
+            <p>No skills listed</p>
+          }
+        </div>
+      </div>
+
+      <div class="skills-card">
+        <h2>Skills They Want</h2>
+        <div class="skills-list">
+          @for (skill of user.skillsWant; track skill) {
+            <span class="skill-tag want">{{ skill }}</span>
+          }
+          @if (!user.skillsWant?.length) {
+            <p>No skills listed</p>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-section">
+      <h2>Reviews</h2>
+      @for (review of reviews; track review._id) {
+        <div class="review-card">
+          <div class="review-header">
+            <span class="reviewer">👤 {{ review.reviewerId?.name }}</span>
+            <span class="stars">
+              @for (star of [1,2,3,4,5]; track star) {
+                <span [style.color]="star <= review.rating ? '#fbbf24' : '#2e2e4d'">★</span>
+              }
+            </span>
+          </div>
+          <p>{{ review.comment }}</p>
+        </div>
+      }
+      @if (reviews.length === 0) {
+        <p class="no-reviews">No reviews yet.</p>
+      }
+    </div>
+
+    <div class="action-section">
+      <a [routerLink]="['/session-request', user._id]" class="btn-book">
+        📅 Book a Session
+      </a>
+    </div>
+  }
+
+</div>

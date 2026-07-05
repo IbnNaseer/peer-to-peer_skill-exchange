@@ -1,0 +1,57 @@
+<div class="review-container">
+  <div class="review-card">
+
+    <div class="review-header">
+      <h1>Leave a Review</h1>
+      @if (session) {
+        <p>Share your experience with
+          <span>{{ session.teacherId?.name }}</span>
+        </p>
+      }
+    </div>
+
+    @if (errorMessage) {
+      <div class="error-message">{{ errorMessage }}</div>
+    }
+
+    @if (session) {
+      <div class="session-summary">
+        <div class="summary-row">
+          <span class="summary-label">Skill</span>
+          <span class="summary-value">{{ session.skill }}</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Teacher</span>
+          <span class="summary-value">{{ session.teacherId?.name }}</span>
+        </div>
+      </div>
+    }
+
+    <div class="rating-section">
+      <label>Your Rating</label>
+      <div class="stars">
+        @for (star of stars; track star) {
+          <span
+            class="star"
+            [class.selected]="star <= selectedRating"
+            (click)="setRating(star)"
+          >★</span>
+        }
+      </div>
+      <p class="rating-label">{{ ratingLabel }}</p>
+    </div>
+
+    <div class="form-group">
+      <label>Your Review</label>
+      <textarea
+        placeholder="Describe your experience..."
+        [(ngModel)]="comment"
+      ></textarea>
+    </div>
+
+    <button class="btn-submit" (click)="submitReview()" [disabled]="isLoading">
+      {{ isLoading ? 'Submitting...' : 'Submit Review' }}
+    </button>
+
+  </div>
+</div>

@@ -1,0 +1,72 @@
+<div class="request-container">
+  <div class="request-card">
+
+    <div class="request-header">
+      <h1>Book a Session</h1>
+      @if (teacher) {
+        <p>Send a request to learn from <span>{{ teacher.name }}</span></p>
+      }
+    </div>
+
+    @if (errorMessage) {
+      <div class="error-message">{{ errorMessage }}</div>
+    }
+
+    @if (teacher) {
+      <div class="session-info">
+        <div class="info-row">
+          <span class="info-label">Teacher</span>
+          <span class="info-value">👤 {{ teacher.name }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Rating</span>
+          <span class="info-value">⭐ {{ teacher.rating || 0 }}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Teaches</span>
+          <span class="info-value">
+            @if (teacher.skillsHave?.length) {
+              {{ teacher.skillsHave.join(', ') }}
+            } @else {
+              <span style="color:#94a3b8; font-weight:normal;">No skills listed</span>
+            }
+          </span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Cost</span>
+          <span class="info-value credits">🪙 1 Credit</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Select a Skill to Learn</label>
+        <select [(ngModel)]="selectedSkill">
+          <option value="">-- Choose a skill --</option>
+          @for (skill of teacher.skillsHave; track skill) {
+            <option [value]="skill">{{ skill }}</option>
+          }
+        </select>
+      </div>
+      <div class="info-box">
+        <div class="info-icon">ℹ️</div>
+        <div class="info-text">
+          <strong>How scheduling works:</strong>
+          <p>Select a skill and introduce yourself. If accepted, the teacher will reply with a proposed meeting date, time, and video link.</p>
+        </div>
+      </div>
+    }
+
+    <div class="form-group">
+      <label>Message to Teacher <span>(highly recommended)</span></label>
+      <textarea
+        placeholder="Introduce yourself, explain what you'd like to learn, and mention your general availability..."
+        [(ngModel)]="message"
+      ></textarea>
+    </div>
+
+    <button class="btn-send" (click)="sendRequest()" [disabled]="isLoading">
+      {{ isLoading ? 'Sending...' : 'Send Session Request' }}
+    </button>
+
+  </div>
+</div>

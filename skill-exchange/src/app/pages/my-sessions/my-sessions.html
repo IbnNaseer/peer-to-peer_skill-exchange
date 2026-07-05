@@ -1,0 +1,103 @@
+<div class="sessions-container">
+
+  <div class="sessions-header">
+    <h1>My Sessions</h1>
+    <p>Track all your teaching and learning sessions</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn" [class.active]="activeTab === 'pending'" (click)="setTab('pending')">
+      Waiting for Confirmation
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'confirmed'" (click)="setTab('confirmed')">
+      Confirmed
+    </button>
+    <button class="tab-btn" [class.active]="activeTab === 'completed'" (click)="setTab('completed')">
+      Completed
+    </button>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading">Loading sessions...</div>
+  }
+
+  <div class="sessions-list">
+    @for (session of filteredSessions; track session._id) {
+      <div class="session-card">
+        <div class="session-avatar">👤</div>
+        <div class="session-info">
+          <h3>{{ session.skill }}</h3>
+          <p class="session-person">
+            {{ getOtherPerson(session).role }}
+            <span>{{ getOtherPerson(session).name }}</span>
+          </p>
+          <p class="session-date">
+            @if (session.meetingDate) {
+              📅 {{ session.meetingDate | date: 'medium' }}
+            } @else {
+              📅 To be scheduled
+            }
+          </p>
+        </div>
+        <div class="session-actions">
+          <span class="status-badge" [class]="session.status">
+            {{ session.status === 'pending' ? 'Waiting for Confirmation' : session.status }}
+          </span>
+
+          @if (session.status === 'pending' && session.teacherId?._id === currentUserId) {
+            @if (sessionToConfirm?._id === session._id) {
+              <div class="confirm-form">
+                <input type="date" [(ngModel)]="confirmDate" placeholder="Date">
+                <input type="time" [(ngModel)]="confirmTime" placeholder="Time">
+                <input type="url" [(ngModel)]="confirmLink" placeholder="Meeting Link (optional)">
+                @if (confirmError) {
+                  <span class="error">{{ confirmError }}</span>
+                }
+                <button class="btn-confirm" (click)="confirmSession()">Save & Confirm</button>
+                <button class="btn-cancel" (click)="cancelConfirm()">Cancel</button>
+              </div>
+            } @else {
+              <button class="btn-confirm" (click)="openConfirmModal(session)">
+                 Confirm Session
+              </button>
+              <button class="btn-cancel" (click)="cancelSession(session._id)">
+                Decline
+              </button>
+            }
+          }
+
+          @if (session.status === 'pending' && session.learnerId?._id === currentUserId) {
+            <button class="btn-cancel" (click)="cancelSession(session._id)">
+              Cancel Request
+            </button>
+          }
+
+          @if (session.status === 'confirmed') {
+            <a [routerLink]="['/session-room', session._id]" class="btn-join">
+              Session Room
+            </a>
+          }
+
+          @if (session.status === 'confirmed' && session.teacherId?._id === currentUserId) {
+            <button class="btn-complete" (click)="completeSession(session._id)">
+              Mark Complete
+          </button>
+          }
+
+          @if (session.status === 'completed') {
+            <a [routerLink]="['/review', session._id]" class="btn-review">
+              Leave Review
+            </a>
+          }
+        </div>
+      </div>
+    }
+
+    @if (!isLoading && filteredSessions.length === 0) {
+      <div class="empty-state">
+        <p>No {{ activeTab }} sessions found.</p>
+      </div>
+    }
+  </div>
+
+</div>

@@ -1,0 +1,80 @@
+<div class="browse-container">
+
+  <div class="browse-header">
+    <h1>Browse Skills</h1>
+    <p>Find someone to learn from or teach</p>
+  </div>
+
+  <div class="search-bar">
+    <input
+      type="text"
+      placeholder="Search for a skill e.g. JavaScript, Guitar..."
+      [(ngModel)]="searchQuery"
+    />
+    <button (click)="search()">🔍 Search</button>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading">Loading users...</div>
+  }
+
+  @if (!isLoading && filteredUsers.length === 0) {
+    <div class="empty-state">
+      <p>No users found. Try a different search.</p>
+    </div>
+  }
+
+  <div class="users-grid">
+    @for (user of filteredUsers; track user._id) {
+      <div class="user-card">
+       <div class="user-avatar" style="
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1e1e30;
+  flex-shrink: 0;
+  font-size: 2.5rem;
+">
+  @if (user.photo) {
+    <img [src]="user.photo" alt="{{ user.name }}" style="
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    "/>
+  } @else {
+    👤
+  }
+</div>
+        <div class="user-info">
+          <h3>{{ user.name }}</h3>
+          <p class="user-bio">{{ user.bio || 'No bio yet' }}</p>
+          <div class="skills-have">
+            <span class="label">Teaches:</span>
+            @for (skill of user.skillsHave; track skill) {
+              <span class="skill-tag have">{{ skill }}</span>
+            }
+            @if (!user.skillsHave?.length) {
+              <span class="no-skills">No skills listed</span>
+            }
+          </div>
+          <div class="skills-want">
+            <span class="label">Wants:</span>
+            @for (skill of user.skillsWant; track skill) {
+              <span class="skill-tag want">{{ skill }}</span>
+            }
+          </div>
+        </div>
+        <div class="user-actions">
+          <div class="rating">⭐ {{ user.rating || '0' }}</div>
+          <a [routerLink]="['/user', user._id]" class="btn-view">View Profile</a>
+        </div>
+      </div>
+    }
+  </div>
+
+</div>

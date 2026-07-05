@@ -1,0 +1,174 @@
+<div class="room-container">
+
+  <div class="room-header">
+    <div class="room-title">
+      <h1>Session Room</h1>
+      @if (session) {
+        <p>{{ session.skill }} with
+          <span>{{ isTeacher ? session.learnerId?.name : session.teacherId?.name }}</span>
+        </p>
+      }
+    </div>
+    <div class="room-status">
+      <span class="live-badge">🟢 Live</span>
+    </div>
+  </div>
+
+  <div class="room-content-wrapper">
+    <!-- Left panel: Meeting details -->
+    <div class="room-sidebar">
+      <div class="meeting-card">
+        <div class="meeting-icon">🎥</div>
+        <h2>Join Your Meeting</h2>
+        
+        @if (session?.meetingLink) {
+          <p>Click the button below to join your session on your meeting platform</p>
+          <button class="btn-join" (click)="joinMeeting()">
+            Join Meeting Now
+          </button>
+        } @else {
+          <p>No meeting link has been provided yet.</p>
+        }
+
+        @if (isTeacher) {
+          <div class="edit-link-container">
+            @if (!isEditingLink) {
+              <button class="btn-edit-link" (click)="toggleEditLink()">
+                {{ session?.meetingLink ? 'Edit Link' : 'Add Meeting Link' }}
+              </button>
+            } @else {
+              <div class="edit-link-form">
+                <input type="url" [(ngModel)]="newMeetingLink" placeholder="e.g. Google Meet, Zoom link">
+                <div class="edit-actions">
+                  <button class="btn-save" (click)="saveMeetingLink()" [disabled]="isSavingLink">Save</button>
+                  <button class="btn-cancel" (click)="toggleEditLink()" [disabled]="isSavingLink">Cancel</button>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="session-details">
+        <div class="detail-card">
+          <h3>Session Details</h3>
+          @if (session) {
+            <div class="detail-row">
+              <span class="detail-label">Skill</span>
+              <span class="detail-value">{{ session.skill }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Teacher</span>
+              <span class="detail-value">{{ session.teacherId?.name }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Learner</span>
+              <span class="detail-value">{{ session.learnerId?.name }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Meeting Date</span>
+              <span class="detail-value">{{ session.meetingDate | date:'medium' }}</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Credits</span>
+              <span class="detail-value credits">🪙 1 Credit</span>
+            </div>
+          }
+        </div>
+
+        @if (isTeacher) {
+          <div class="complete-card">
+            <h3>Session Complete?</h3>
+            <p>Once your session is done, mark it as complete to transfer credits.</p>
+            <button class="btn-complete" (click)="markComplete()">
+              ✅ Mark as Complete
+            </button>
+          </div>
+        }
+
+        @if (!isTeacher) {
+          <div class="complete-card">
+            <h3>Session in Progress</h3>
+            <p>Your teacher will mark the session as complete when you are done.</p>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- Right panel: Chatroom -->
+    <div class="chat-panel">
+      <div class="chat-header">
+        <h3>Session Chat</h3>
+        <p>Share messages and files here</p>
+      </div>
+
+      <div class="chat-messages" #chatContainer>
+        @for (msg of messages; track msg._id) {
+          <div class="chat-bubble-wrapper" [class.is-mine]="msg.senderId._id === currentUserId">
+            @if (msg.senderId._id !== currentUserId) {
+              <div class="chat-avatar">
+                @if (msg.senderId.photo) {
+                  <img [src]="getFullUrl(msg.senderId.photo)" alt="avatar">
+                } @else {
+                  <div class="avatar-placeholder">👤</div>
+                }
+              </div>
+            }
+            
+            <div class="chat-bubble" [class.is-mine]="msg.senderId._id === currentUserId">
+              <div class="bubble-header">
+                <span class="sender-name">{{ msg.senderId._id === currentUserId ? 'You' : msg.senderId.name }}</span>
+                <span class="msg-time">{{ msg.createdAt | date:'shortTime' }}</span>
+              </div>
+              
+              @if (msg.content) {
+                <p class="msg-text">{{ msg.content }}</p>
+              }
+
+              @if (msg.fileUrl) {
+                <div class="msg-attachment">
+                  @if (isImage(msg.fileUrl)) {
+                    <img [src]="getFullUrl(msg.fileUrl)" alt="Attachment" class="attachment-image">
+                  } @else {
+                    <a [href]="getFullUrl(msg.fileUrl)" target="_blank" class="attachment-link">
+                      📎 {{ getFileName(msg.fileUrl) }}
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        }
+        @if (messages.length === 0) {
+          <div class="empty-chat">No messages yet. Say hello!</div>
+        }
+      </div>
+
+      <div class="chat-input-area">
+        @if (selectedFile) {
+          <div class="selected-file-preview">
+            <span>📎 {{ selectedFile.name }}</span>
+            <button (click)="selectedFile = null">❌</button>
+          </div>
+        }
+        <div class="input-controls">
+          <label class="file-upload-btn">
+            📎
+            <input type="file" (change)="onFileSelected($event)" hidden>
+          </label>
+          <input 
+            type="text" 
+            [(ngModel)]="newMessage" 
+            placeholder="Type a message..." 
+            (keyup.enter)="sendMessage()"
+            [disabled]="isSending"
+          >
+          <button class="send-btn" (click)="sendMessage()" [disabled]="isSending || (!newMessage.trim() && !selectedFile)">
+            {{ isSending ? '...' : 'Send' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
