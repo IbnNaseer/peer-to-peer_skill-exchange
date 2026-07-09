@@ -12,28 +12,28 @@
 
     <div class="register-form">
       <div class="form-group">
-        <label>Full Name</label>
-        <input type="text" placeholder="Enter your full name" [(ngModel)]="name" />
+        <label for="reg-name">Full Name</label>
+        <input id="reg-name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" [(ngModel)]="name" />
       </div>
 
       <div class="form-group">
-        <label>Email Address</label>
-        <input type="email" placeholder="Enter your email" [(ngModel)]="email" />
+        <label for="reg-email">Email Address</label>
+        <input id="reg-email" name="email" type="email" placeholder="Enter your email" autocomplete="email" [(ngModel)]="email" />
       </div>
 
       <div class="form-group">
-        <label>Password</label>
-        <input type="password" placeholder="Create a password" [(ngModel)]="password" />
+        <label for="reg-password">Password</label>
+        <input id="reg-password" name="password" type="password" placeholder="Create a password" autocomplete="new-password" [(ngModel)]="password" />
       </div>
 
       <div class="form-group">
-        <label>Skills I Have <span>(comma separated)</span></label>
-        <input type="text" placeholder="e.g. JavaScript, Guitar, Cooking" [(ngModel)]="skillsHave" />
+        <label for="reg-skills-have">Skills I Have <span>(comma separated)</span></label>
+        <input id="reg-skills-have" name="skillsHave" type="text" placeholder="e.g. JavaScript, Guitar, Cooking" [(ngModel)]="skillsHave" />
       </div>
 
       <div class="form-group">
-        <label>Skills I Want <span>(comma separated)</span></label>
-        <input type="text" placeholder="e.g. Graphic Design, Spanish, Piano" [(ngModel)]="skillsWant" />
+        <label for="reg-skills-want">Skills I Want <span>(comma separated)</span></label>
+        <input id="reg-skills-want" name="skillsWant" type="text" placeholder="e.g. Graphic Design, Spanish, Piano" [(ngModel)]="skillsWant" />
       </div>
 
       <button class="btn-register" (click)="onRegister()" [disabled]="isLoading">

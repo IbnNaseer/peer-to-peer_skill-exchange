@@ -38,7 +38,8 @@
               </button>
             } @else {
               <div class="edit-link-form">
-                <input type="url" [(ngModel)]="newMeetingLink" placeholder="e.g. Google Meet, Zoom link">
+                <label for="meeting-link-input" class="visually-hidden">Meeting link</label>
+                <input id="meeting-link-input" name="meetingLink" type="url" [(ngModel)]="newMeetingLink" placeholder="e.g. Google Meet, Zoom link">
                 <div class="edit-actions">
                   <button class="btn-save" (click)="saveMeetingLink()" [disabled]="isSavingLink">Save</button>
                   <button class="btn-cancel" (click)="toggleEditLink()" [disabled]="isSavingLink">Cancel</button>
@@ -152,14 +153,17 @@
           </div>
         }
         <div class="input-controls">
-          <label class="file-upload-btn">
+          <label class="file-upload-btn" for="chat-file-input" aria-label="Attach a file">
             📎
-            <input type="file" (change)="onFileSelected($event)" hidden>
+            <input id="chat-file-input" name="chatFile" type="file" (change)="onFileSelected($event)" hidden>
           </label>
-          <input 
-            type="text" 
-            [(ngModel)]="newMessage" 
-            placeholder="Type a message..." 
+          <label for="chat-message-input" class="visually-hidden">Type a message</label>
+          <input
+            id="chat-message-input"
+            name="message"
+            type="text"
+            [(ngModel)]="newMessage"
+            placeholder="Type a message..."
             (keyup.enter)="sendMessage()"
             [disabled]="isSending"
           >

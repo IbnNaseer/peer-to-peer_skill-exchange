@@ -47,9 +47,31 @@
           @if (session.status === 'pending' && session.teacherId?._id === currentUserId) {
             @if (sessionToConfirm?._id === session._id) {
               <div class="confirm-form">
-                <input type="date" [(ngModel)]="confirmDate" placeholder="Date">
-                <input type="time" [(ngModel)]="confirmTime" placeholder="Time">
-                <input type="url" [(ngModel)]="confirmLink" placeholder="Meeting Link (optional)">
+                <label for="confirm-date-{{session._id}}" class="visually-hidden">Meeting Date</label>
+                <input
+                  id="confirm-date-{{session._id}}"
+                  name="confirmDate"
+                  type="date"
+                  [(ngModel)]="confirmDate"
+                  aria-label="Meeting date"
+                >
+                <label for="confirm-time-{{session._id}}" class="visually-hidden">Meeting Time</label>
+                <input
+                  id="confirm-time-{{session._id}}"
+                  name="confirmTime"
+                  type="time"
+                  [(ngModel)]="confirmTime"
+                  aria-label="Meeting time"
+                >
+                <label for="confirm-link-{{session._id}}" class="visually-hidden">Meeting Link</label>
+                <input
+                  id="confirm-link-{{session._id}}"
+                  name="confirmLink"
+                  type="url"
+                  [(ngModel)]="confirmLink"
+                  placeholder="Meeting Link (optional)"
+                  aria-label="Meeting link (optional)"
+                >
                 @if (confirmError) {
                   <span class="error">{{ confirmError }}</span>
                 }

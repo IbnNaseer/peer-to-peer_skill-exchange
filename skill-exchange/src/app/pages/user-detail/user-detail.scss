@@ -8,8 +8,8 @@
   display: flex;
   align-items: center;
   gap: 24px;
-  background-color: #13131f;
-  border: 1px solid #2e2e4d;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 32px;
   margin-bottom: 24px;
@@ -19,37 +19,33 @@
   font-size: 4rem;
   width: 90px;
   height: 90px;
-  background-color: #1e1e30;
+  background-color: var(--surface-raised);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+  }
 }
 
 .profile-info {
   h1 {
     font-size: 1.8rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--text-primary);
     margin-bottom: 8px;
   }
 
-  .bio {
-    color: #94a3b8;
-    margin-bottom: 12px;
-  }
-
-  .rating {
-    color: #fbbf24;
-    font-size: 0.9rem;
-    margin-bottom: 6px;
-  }
-
-  .credits {
-    color: #a78bfa;
-    font-size: 0.9rem;
-  }
+  .bio { color: var(--text-secondary); margin-bottom: 12px; }
+  .rating { color: var(--warning); font-size: 0.9rem; margin-bottom: 6px; }
+  .credits { color: var(--accent); font-size: 0.9rem; }
 }
 
 .skills-section {
@@ -60,15 +56,15 @@
 }
 
 .skills-card {
-  background-color: #13131f;
-  border: 1px solid #2e2e4d;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 24px;
 
   h2 {
     font-size: 1rem;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--text-primary);
     margin-bottom: 16px;
   }
 }
@@ -86,21 +82,21 @@
   font-weight: 500;
 
   &.have {
-    background-color: #1e1e40;
-    color: #a78bfa;
-    border: 1px solid #a78bfa;
+    background-color: var(--accent-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent);
   }
 
   &.want {
-    background-color: #1e2e1e;
-    color: #4ade80;
-    border: 1px solid #4ade80;
+    background-color: var(--success-bg);
+    color: var(--success);
+    border: 1px solid var(--success);
   }
 }
 
 .reviews-section {
-  background-color: #13131f;
-  border: 1px solid #2e2e4d;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 24px;
   margin-bottom: 24px;
@@ -108,42 +104,28 @@
   h2 {
     font-size: 1.1rem;
     font-weight: 600;
-    color: #ffffff;
+    color: var(--text-primary);
     margin-bottom: 20px;
   }
 }
 
 .review-card {
-  border-bottom: 1px solid #2e2e4d;
+  border-bottom: 1px solid var(--border);
   padding-bottom: 16px;
   margin-bottom: 16px;
 
-  &:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
-  }
+  &:last-child { border-bottom: none; margin-bottom: 0; }
 
   .review-header {
     display: flex;
     justify-content: space-between;
     margin-bottom: 8px;
 
-    .reviewer {
-      color: #cbd5e1;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .stars {
-      font-size: 0.85rem;
-    }
+    .reviewer { color: var(--text-label); font-weight: 600; font-size: 0.9rem; }
+    .stars { font-size: 0.85rem; }
   }
 
-  p {
-    color: #94a3b8;
-    font-size: 0.9rem;
-    line-height: 1.5;
-  }
+  p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
 }
 
 .action-section {
@@ -153,49 +135,26 @@
 
 .btn-book {
   padding: 16px 48px;
-  background-color: #a78bfa;
-  color: #0f0f1a;
+  background-color: var(--accent);
+  color: var(--btn-primary-text);
   border-radius: 12px;
   font-weight: 700;
   font-size: 1.1rem;
   text-decoration: none;
   transition: background-color 0.2s;
 
-  &:hover {
-    background-color: #7c3aed;
-    color: #ffffff;
-  }
+  &:hover { background-color: var(--accent-hover); color: #ffffff; }
 }
 
 .loading {
   text-align: center;
   padding: 60px;
-  color: #94a3b8;
+  color: var(--text-secondary);
 }
 
 .no-reviews {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 0.9rem;
   text-align: center;
   padding: 20px;
-}
-
-.avatar {
-  font-size: 4rem;
-  width: 90px;
-  height: 90px;
-  background-color: #1e1e30;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  overflow: hidden;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 50%;
-  }
 }

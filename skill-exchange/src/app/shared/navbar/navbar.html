@@ -16,5 +16,14 @@
       <a routerLink="/login" class="btn-login">Login</a>
       <a routerLink="/register" class="btn-register">Register</a>
     }
+
+    <button
+      class="btn-theme-toggle"
+      (click)="themeService.toggleTheme()"
+      [title]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+      [attr.aria-label]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+    >
+      {{ themeService.isDark() ? '☀️' : '🌙' }}
+    </button>
   </div>
 </nav>

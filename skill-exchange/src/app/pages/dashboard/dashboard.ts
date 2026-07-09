@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewEncapsulation, ChangeDetectorRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { forkJoin } from 'rxjs';
 import { AuthService } from '../../services/auth';
 import { CreditService } from '../../services/credit';
 import { SessionService } from '../../services/session';
@@ -19,6 +20,7 @@ export class Dashboard implements OnInit {
   sessions: any[] = [];
   pendingSessions: number = 0;
   completedSessions: number = 0;
+  isLoading = true;
 
   constructor(
     private authService: AuthService,
@@ -29,29 +31,29 @@ export class Dashboard implements OnInit {
 
   ngOnInit() {
     this.user = this.authService.getUser();
-    this.loadCredits();
-    this.loadSessions();
+    this.loadDashboardData();
   }
 
-  loadCredits() {
-    this.creditService.getMyCredits().subscribe({
-      next: (res) => {
-        this.credits = res.credits;
-        this.cdr.detectChanges();
-      },
-      error: (err) => console.error(err)
-    });
-  }
+  loadDashboardData() {
+    this.isLoading = true;
 
-  loadSessions() {
-    this.sessionService.getMySessions().subscribe({
-      next: (res) => {
-        this.sessions = res;
-        this.pendingSessions = res.filter((s: any) => s.status === 'pending').length;
-        this.completedSessions = res.filter((s: any) => s.status === 'completed').length;
+    forkJoin({
+      credits: this.creditService.getMyCredits(),
+      sessions: this.sessionService.getMySessions()
+    }).subscribe({
+      next: ({ credits, sessions }) => {
+        this.credits = credits.credits;
+        this.sessions = sessions;
+        this.pendingSessions = sessions.filter((s: any) => s.status === 'pending').length;
+        this.completedSessions = sessions.filter((s: any) => s.status === 'completed').length;
+        this.isLoading = false;
         this.cdr.detectChanges();
       },
-      error: (err) => console.error(err)
+      error: (err) => {
+        console.error('Dashboard load error:', err);
+        this.isLoading = false;
+        this.cdr.detectChanges();
+      }
     });
   }
 }

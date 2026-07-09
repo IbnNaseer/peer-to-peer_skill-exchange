@@ -1,24 +1,36 @@
-# Dependencies
+# ── Dependencies ─────────────────────────────────────────────
 node_modules/
 
-# Environment files — never commit secrets
+# ── Environment / secrets — NEVER commit these ───────────────
 .env
+*.env.local
+*.env.*.local
 
-# Angular build output
+# ── Angular build output ──────────────────────────────────────
 skill-exchange/dist/
 skill-exchange/.angular/
+skill-exchange/tmp/
+skill-exchange/out-tsc/
 
-# Backend uploads folder (user-generated content)
+# ── Backend uploads (user-generated content) ─────────────────
 skill-exchange-backend/uploads/
 
-# Logs
+# ── Logs ─────────────────────────────────────────────────────
+logs/
 *.log
 npm-debug.log*
+yarn-error.log*
 
-# OS files
+# ── Test / coverage output ────────────────────────────────────
+coverage/
+__screenshots__/
+
+# ── OS files ──────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
 
-# IDE
+# ── IDE / editor files ────────────────────────────────────────
 .vscode/
 .idea/
+*.sublime-workspace
+.history/

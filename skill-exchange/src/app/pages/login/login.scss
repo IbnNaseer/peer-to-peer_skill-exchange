@@ -6,8 +6,8 @@
 }
 
 .login-card {
-  background-color: #13131f;
-  border: 1px solid #2e2e4d;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 48px;
   width: 100%;
@@ -21,12 +21,12 @@
   h1 {
     font-size: 1.8rem;
     font-weight: 700;
-    color: #ffffff;
+    color: var(--text-primary);
     margin-bottom: 8px;
   }
 
   p {
-    color: #94a3b8;
+    color: var(--text-secondary);
     font-size: 0.95rem;
   }
 }
@@ -41,7 +41,7 @@
 
   label {
     display: block;
-    color: #cbd5e1;
+    color: var(--text-label);
     font-size: 0.9rem;
     margin-bottom: 8px;
   }
@@ -49,16 +49,16 @@
   input {
     width: 100%;
     padding: 12px 16px;
-    background-color: #1e1e30;
-    border: 1px solid #2e2e4d;
+    background-color: var(--surface-raised);
+    border: 1px solid var(--border);
     border-radius: 8px;
-    color: #ffffff;
+    color: var(--text-primary);
     font-size: 0.95rem;
     outline: none;
     box-sizing: border-box;
 
     &:focus {
-      border-color: #a78bfa;
+      border-color: var(--accent);
     }
   }
 }
@@ -66,8 +66,8 @@
 .btn-login {
   width: 100%;
   padding: 14px;
-  background-color: #a78bfa;
-  color: #0f0f1a;
+  background-color: var(--accent);
+  color: var(--btn-primary-text);
   border: none;
   border-radius: 8px;
   font-size: 1rem;
@@ -77,7 +77,7 @@
   transition: background-color 0.2s;
 
   &:hover {
-    background-color: #7c3aed;
+    background-color: var(--accent-hover);
     color: #ffffff;
   }
 
@@ -90,11 +90,11 @@
 .register-link {
   text-align: center;
   margin-top: 24px;
-  color: #94a3b8;
+  color: var(--text-secondary);
   font-size: 0.9rem;
 
   a {
-    color: #a78bfa;
+    color: var(--accent);
     font-weight: 600;
 
     &:hover {
@@ -104,9 +104,9 @@
 }
 
 .error-message {
-  background-color: #2d1515;
-  border: 1px solid #ef4444;
-  color: #ef4444;
+  background-color: var(--error-bg);
+  border: 1px solid var(--error);
+  color: var(--error);
   padding: 12px 16px;
   border-radius: 8px;
   margin-bottom: 20px;
