@@ -77,8 +77,8 @@ skill-exchange/               ← repo root
 ### 1 — Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/skill-exchange.git
-cd skill-exchange
+git clone https://github.com/IbnNaseer/peer-to-peer_skill-exchange.git
+cd peer-to-peer_skill-exchange
 ```
 
 ### 2 — Set up the backend
