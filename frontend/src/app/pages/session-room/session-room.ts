@@ -120,11 +120,9 @@ export class SessionRoom implements OnInit, OnDestroy, AfterViewChecked {
           
           if (updated.status === 'completed') {
             if (this.pollInterval) clearInterval(this.pollInterval);
-            alert('Session has been marked as complete by the teacher! 🎉 Redirecting to reviews.');
             this.router.navigate(['/review', this.session._id]);
           } else if (updated.status === 'cancelled') {
             if (this.pollInterval) clearInterval(this.pollInterval);
-            alert('Session has been cancelled.');
             this.router.navigate(['/dashboard']);
           }
         }
@@ -171,7 +169,6 @@ export class SessionRoom implements OnInit, OnDestroy, AfterViewChecked {
     if (!this.session) return;
     this.sessionService.completeSession(this.session._id).subscribe({
       next: () => {
-        alert('Session marked as complete! 🎉 Credits have been transferred.');
         this.router.navigate(['/review', this.session._id]);
       },
       error: (err: any) => {
@@ -189,7 +186,6 @@ export class SessionRoom implements OnInit, OnDestroy, AfterViewChecked {
     if (confirmCancel) {
       this.sessionService.cancelSession(this.session._id).subscribe({
         next: () => {
-          alert('Session has been cancelled. 1 credit was transferred to the teacher.');
           this.router.navigate(['/dashboard']);
         },
         error: (err: any) => {
