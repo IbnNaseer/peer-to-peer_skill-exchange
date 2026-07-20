@@ -60,8 +60,11 @@ export class SessionRoom implements OnInit, OnDestroy, AfterViewChecked {
           if (this.session) {
             this.isTeacher = this.session.teacherId?._id === this.currentUserId;
             this.loadMessages();
-            // Start polling every 3 seconds
-            this.pollInterval = setInterval(() => this.loadMessages(), 3000);
+            // Start polling every 3 seconds for messages and status checks
+            this.pollInterval = setInterval(() => {
+              this.loadMessages();
+              this.checkSessionStatus();
+            }, 3000);
           }
           this.cdr.detectChanges();
         },
@@ -103,6 +106,30 @@ export class SessionRoom implements OnInit, OnDestroy, AfterViewChecked {
         this.cdr.detectChanges();
       },
       error: (err: any) => console.error(err)
+    });
+  }
+
+  checkSessionStatus() {
+    if (!this.session) return;
+    this.sessionService.getMySessions().subscribe({
+      next: (sessions: any[]) => {
+        const updated = sessions.find((s: any) => s._id === this.session._id);
+        if (updated && updated.status !== this.session.status) {
+          this.session.status = updated.status;
+          this.cdr.detectChanges();
+          
+          if (updated.status === 'completed') {
+            if (this.pollInterval) clearInterval(this.pollInterval);
+            alert('Session has been marked as complete by the teacher! 🎉 Redirecting to reviews.');
+            this.router.navigate(['/review', this.session._id]);
+          } else if (updated.status === 'cancelled') {
+            if (this.pollInterval) clearInterval(this.pollInterval);
+            alert('Session has been cancelled.');
+            this.router.navigate(['/dashboard']);
+          }
+        }
+      },
+      error: (err: any) => console.error('Status check error:', err)
     });
   }
 
