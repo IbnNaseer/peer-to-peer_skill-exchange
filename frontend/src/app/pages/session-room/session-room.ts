@@ -238,7 +238,7 @@ export class SessionRoom implements OnInit, OnDestroy, AfterViewChecked {
 
   getFullUrl(path: string): string {
     if (!path) return '';
-    return path.startsWith('http') ? path : `${this.BACKEND_URL}${path}`;
+    return path.startsWith('http') || path.startsWith('data:') ? path : `${this.BACKEND_URL}${path}`;
   }
 
   isImage(url: string): boolean {
