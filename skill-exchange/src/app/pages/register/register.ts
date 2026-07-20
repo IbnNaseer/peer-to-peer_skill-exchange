@@ -19,8 +19,13 @@ export class Register {
   skillsWant = '';
   errorMessage = '';
   isLoading = false;
+  showPassword = false;
 
   constructor(private authService: AuthService, private router: Router) {}
+
+  togglePasswordVisibility() {
+    this.showPassword = !this.showPassword;
+  }
 
   onRegister() {
     if (!this.name || !this.email || !this.password) {

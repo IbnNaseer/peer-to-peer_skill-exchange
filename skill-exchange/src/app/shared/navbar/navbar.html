@@ -1,28 +1,25 @@
 <nav class="navbar">
   <div class="nav-brand">
-    <a routerLink="/dashboard">Skill::Exchange</a>
+    <a routerLink="/dashboard">SkillExchange</a>
   </div>
 
   <div class="nav-links">
     @if (isLoggedIn()) {
-      <a routerLink="/browse">Browse Skills</a>
-      <a routerLink="/my-sessions">My Sessions</a>
-      <a routerLink="/dashboard">Dashboard</a>
-      <a routerLink="/profile-setup">Profile</a>
-      <button class="btn-logout" (click)="logout()">Logout</button>
+    <a routerLink="/browse">Browse Skills</a>
+    <a routerLink="/my-sessions">My Sessions</a>
+    <a routerLink="/dashboard">Dashboard</a>
+    <a routerLink="/profile-setup">Profile</a>
+    <button class="btn-logout" (click)="logout()">Logout</button>
     }
 
     @if (!isLoggedIn()) {
-      <a routerLink="/login" class="btn-login">Login</a>
-      <a routerLink="/register" class="btn-register">Register</a>
+    <a routerLink="/login" class="btn-login">Login</a>
+    <a routerLink="/register" class="btn-register">Register</a>
     }
 
-    <button
-      class="btn-theme-toggle"
-      (click)="themeService.toggleTheme()"
+    <button class="btn-theme-toggle" (click)="themeService.toggleTheme()"
       [title]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
-      [attr.aria-label]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
-    >
+      [attr.aria-label]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'">
       {{ themeService.isDark() ? '☀️' : '🌙' }}
     </button>
   </div>

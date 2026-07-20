@@ -1,105 +1,198 @@
-<div class="dashboard-container">
+<div class="dashboard-revamp">
 
-  <div class="dashboard-header">
-    <div>
-      <h1>Welcome back <span>{{ user?.name }} 👋</span></h1>
-      <p>Here's your skill exchange overview</p>
-    </div>
-  </div>
-
+  <!-- Loading Skeleton -->
   @if (isLoading) {
-    <div class="skeleton-grid">
-      <div class="skeleton-card"></div>
-      <div class="skeleton-card"></div>
-      <div class="skeleton-card"></div>
-      <div class="skeleton-card"></div>
-    </div>
-    <div class="skeleton-sections">
-      <div class="skeleton-block"></div>
-      <div class="skeleton-block"></div>
+    <div class="loading-state">
+      <div class="skeleton header-skeleton"></div>
+      <div class="skeleton-grid">
+        <div class="skeleton card-skeleton"></div>
+        <div class="skeleton card-skeleton"></div>
+        <div class="skeleton card-skeleton"></div>
+        <div class="skeleton card-skeleton"></div>
+      </div>
+      <div class="skeleton-columns">
+        <div class="skeleton col-skeleton"></div>
+        <div class="skeleton col-skeleton"></div>
+      </div>
     </div>
   }
 
+  <!-- Actual Dashboard Content -->
   @if (!isLoading) {
+    <!-- Welcome Header & Wallet Widget -->
+    <div class="dashboard-hero">
+      <div class="hero-welcome">
+        <h1>Welcome back, <span>{{ user?.name }}! 👋</span></h1>
+        <p>Ready to learn something new today?</p>
+      </div>
 
+      <!-- Credit Wallet Card -->
+      <div class="wallet-card">
+        <div class="wallet-header">
+          <div class="wallet-info">
+            <span class="wallet-label">My Credit Balance</span>
+            <span class="wallet-value">{{ credits }} <span>Credits</span></span>
+          </div>
+          <span class="wallet-icon">💼</span>
+        </div>
+        <button class="btn-wallet" routerLink="/my-sessions">View Sessions</button>
+      </div>
+    </div>
+
+    <!-- Quick Stats Grid -->
     <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-icon">🪙</div>
-        <div class="stat-info">
-          <h3>{{ credits }}</h3>
-          <p>Credits Available</p>
+      <!-- Card 1: Upcoming Sessions -->
+      <div class="stat-widget border-blue" routerLink="/my-sessions">
+        <div class="widget-top">
+          <span class="widget-icon bg-blue">📅</span>
+          <span class="widget-value">{{ upcomingCount }}</span>
+        </div>
+        <div class="widget-bottom">
+          <h4>Upcoming Sessions</h4>
+          <span class="widget-link">View all</span>
         </div>
       </div>
 
-      <div class="stat-card">
-        <div class="stat-icon">📅</div>
-        <div class="stat-info">
-          <h3>{{ completedSessions }}</h3>
-          <p>Sessions Completed</p>
+      <!-- Card 2: Completed Sessions -->
+      <div class="stat-widget border-green" routerLink="/my-sessions">
+        <div class="widget-top">
+          <span class="widget-icon bg-green">✅</span>
+          <span class="widget-value">{{ completedCount }}</span>
+        </div>
+        <div class="widget-bottom">
+          <h4>Completed Sessions</h4>
+          <span class="widget-link">View all</span>
         </div>
       </div>
 
-      <div class="stat-card">
-        <div class="stat-icon">⭐</div>
-        <div class="stat-info">
-          <h3>{{ user?.rating || 0 }}</h3>
-          <p>Average Rating</p>
+      <!-- Card 3: Average Rating -->
+      <div class="stat-widget border-purple" routerLink="/profile-setup">
+        <div class="widget-top">
+          <span class="widget-icon bg-purple">⭐</span>
+          <span class="widget-value">{{ ratingAverage || '0' }}</span>
+        </div>
+        <div class="widget-bottom">
+          <h4>Average Rating</h4>
+          <span class="widget-link">View reviews</span>
         </div>
       </div>
 
-      <div class="stat-card">
-        <div class="stat-icon">🎯</div>
-        <div class="stat-info">
-          <h3>{{ pendingSessions }}</h3>
-          <p>Pending Sessions</p>
+      <!-- Card 4: New Requests -->
+      <div class="stat-widget border-orange" routerLink="/my-sessions">
+        <div class="widget-top">
+          <span class="widget-icon bg-orange">🎯</span>
+          <span class="widget-value">{{ newRequestsCount }}</span>
         </div>
-      </div>
-    </div>
-
-    <div class="dashboard-sections">
-      <div class="section">
-        <h2>Skills I Have</h2>
-        <div class="skills-list">
-          @for (skill of user?.skillsHave; track skill) {
-            <span class="skill-tag have">{{ skill }}</span>
-          }
-          @if (!user?.skillsHave?.length) {
-            <p class="empty">No skills added yet</p>
-          }
-        </div>
-      </div>
-
-      <div class="section">
-        <h2>Skills I Want</h2>
-        <div class="skills-list">
-          @for (skill of user?.skillsWant; track skill) {
-            <span class="skill-tag want">{{ skill }}</span>
-          }
-          @if (!user?.skillsWant?.length) {
-            <p class="empty">No skills added yet</p>
-          }
+        <div class="widget-bottom">
+          <h4>New Requests</h4>
+          <span class="widget-link">View all</span>
         </div>
       </div>
     </div>
 
-    <div class="quick-actions">
-      <h2>Quick Actions</h2>
-      <div class="actions-grid">
-        <a routerLink="/browse" class="action-card">
-          <span>🔍</span>
-          <p>Browse Skills</p>
-        </a>
-        <a routerLink="/my-sessions" class="action-card">
-          <span>📅</span>
-          <p>My Sessions</p>
-        </a>
-        <a routerLink="/profile-setup" class="action-card">
-          <span>👤</span>
-          <p>Edit Profile</p>
-        </a>
+    <!-- Two Columns Section -->
+    <div class="dashboard-columns">
+      <!-- Left Column: Upcoming Sessions List -->
+      <div class="column-card">
+        <div class="column-header">
+          <h3>Upcoming Sessions</h3>
+          <a routerLink="/my-sessions" class="header-link">View all</a>
+        </div>
+
+        <div class="sessions-feed">
+          @for (session of upcomingSessionsList; track session._id) {
+            <div class="feed-session-item">
+              <div class="session-avatar">
+                @if (getPartnerPhoto(session)) {
+                  <img [src]="getPartnerPhoto(session)" alt="avatar" />
+                } @else {
+                  👤
+                }
+              </div>
+              <div class="session-details">
+                <span class="partner-name">{{ getPartnerName(session) }}</span>
+                <span class="skill-subject">Teaching: {{ session.skill }}</span>
+                <span class="session-time">📅 {{ session.meetingDate | date:'medium' }}</span>
+              </div>
+              <div class="session-actions">
+                <span class="tag-online">Online</span>
+                <a [routerLink]="['/session-room', session._id]" class="btn-join-session">Join Session</a>
+              </div>
+            </div>
+          }
+
+          @if (upcomingSessionsList.length === 0) {
+            <div class="empty-feed">
+              <span class="empty-icon">📅</span>
+              <p>No upcoming sessions scheduled.</p>
+              <a routerLink="/browse" class="btn-browse-trigger">Find a teacher</a>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Right Column: Recent Activity Feed -->
+      <div class="column-card">
+        <div class="column-header">
+          <h3>Recent Activity</h3>
+          <a routerLink="/my-sessions" class="header-link">View all activity</a>
+        </div>
+
+        <div class="activity-timeline">
+          @for (activity of recentActivitiesList; track activity.time) {
+            <div class="timeline-item">
+              <div class="timeline-badge" [class]="activity.colorClass">
+                {{ activity.icon }}
+              </div>
+              <div class="timeline-body">
+                <div class="timeline-header">
+                  <h4>{{ activity.title }}</h4>
+                  <span class="activity-time">{{ formatActivityTime(activity.time) }}</span>
+                </div>
+                <p>{{ activity.sub }}</p>
+              </div>
+            </div>
+          }
+
+          @if (recentActivitiesList.length === 0) {
+            <div class="empty-feed">
+              <span class="empty-icon">📈</span>
+              <p>No recent activity logs.</p>
+            </div>
+          }
+        </div>
       </div>
     </div>
 
+    <!-- Bottom Section: Recommended Skills -->
+    <div class="recommended-skills-section">
+      <div class="section-header">
+        <h3>Recommended Skills for You</h3>
+        <a routerLink="/browse" class="header-link">View all</a>
+      </div>
+
+      <div class="skills-cards-carousel">
+        @for (rec of recommendedSkillsList; track rec.skillName) {
+          <div class="skill-rec-card" [routerLink]="['/user', rec.teacherId || '']">
+            <div class="rec-card-top">
+              <span class="skill-logo">{{ getSkillRecommendationIcon(rec.skillName) }}</span>
+              <div class="rec-skill-info">
+                <h4>{{ rec.skillName }}</h4>
+                <span class="teacher-by">by {{ rec.teacherName }}</span>
+              </div>
+            </div>
+            <div class="rec-card-bottom">
+              <div class="rec-rating">
+                <span class="stars">⭐ {{ rec.rating }}</span>
+                <span class="count">({{ rec.reviewsCount }})</span>
+              </div>
+              <span class="rec-cost">🪙 {{ rec.credits }} Credit</span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
   }
 
 </div>
+

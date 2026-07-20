@@ -97,11 +97,43 @@ router.put('/:id/complete', auth, async (req, res) => {
 // Cancel session
 router.put('/:id/cancel', auth, async (req, res) => {
   try {
-    const session = await Session.findByIdAndUpdate(
-      req.params.id,
-      { status: 'cancelled' },
-      { returnDocument: 'after' }
-    );
+    const session = await Session.findById(req.params.id);
+    if (!session) return res.status(404).json({ message: 'Session not found' });
+
+    if (session.status === 'cancelled' || session.status === 'completed') {
+      return res.status(400).json({ message: 'Session cannot be cancelled' });
+    }
+
+    const previousStatus = session.status;
+    session.status = 'cancelled';
+    await session.save();
+
+    // If it was confirmed and the caller is the learner, perform credit penalty
+    if (previousStatus === 'confirmed' && session.learnerId.toString() === req.user.id) {
+      // Deduct 1 credit from learner
+      await User.findByIdAndUpdate(session.learnerId, { $inc: { credits: -1 } });
+      
+      // Add 1 credit to teacher
+      await User.findByIdAndUpdate(session.teacherId, { $inc: { credits: 1 } });
+      
+      // Create transaction records
+      await Transaction.create({
+        fromUserId: session.learnerId,
+        toUserId: session.teacherId,
+        sessionId: session._id,
+        amount: 1,
+        type: 'spent'
+      });
+      
+      await Transaction.create({
+        fromUserId: session.learnerId,
+        toUserId: session.teacherId,
+        sessionId: session._id,
+        amount: 1,
+        type: 'earned'
+      });
+    }
+
     res.json(session);
   } catch (error) {
     res.status(500).json({ message: 'Server error' });

@@ -154,6 +154,25 @@ export class SessionRoom implements OnInit, OnDestroy, AfterViewChecked {
     });
   }
 
+  cancelSession() {
+    if (!this.session) return;
+    const confirmCancel = confirm(
+      'Are you sure you want to cancel and quit this session?\n\nWARNING: Since this is a confirmed session, you will lose 1 credit, which will be transferred to the teacher.'
+    );
+    if (confirmCancel) {
+      this.sessionService.cancelSession(this.session._id).subscribe({
+        next: () => {
+          alert('Session has been cancelled. 1 credit was transferred to the teacher.');
+          this.router.navigate(['/dashboard']);
+        },
+        error: (err: any) => {
+          alert('Failed to cancel session. Try again.');
+          console.error(err);
+        }
+      });
+    }
+  }
+
   onFileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {

@@ -133,3 +133,46 @@
     }
   }
 }
+
+// Skeleton Loading shimmers
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-raised) 25%,
+    var(--border) 50%,
+    var(--surface-raised) 75%
+  );
+  background-size: 200% 100%;
+  animation: loading-shimmer 1.5s infinite linear;
+  border-radius: 8px;
+}
+
+@keyframes loading-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.title-skeleton {
+  height: 28px;
+  width: 60%;
+  margin: 0 auto 32px auto;
+}
+
+.info-skeleton {
+  height: 140px;
+  width: 100%;
+  margin-bottom: 28px;
+}
+
+.input-skeleton {
+  height: 48px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.button-skeleton {
+  height: 48px;
+  width: 100%;
+  margin-top: 8px;
+}
+

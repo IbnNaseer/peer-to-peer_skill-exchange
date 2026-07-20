@@ -1,50 +1,197 @@
-<div class="register-container">
-  <div class="register-card">
+<div class="split-layout">
+  <!-- Left Side: Banner / Illustration -->
+  <div class="auth-banner">
+    <div class="banner-content">
+      <div class="brand">
+        <span class="brand-icon">🤝</span>
+        <span class="brand-name">SkillExchange</span>
+      </div>
 
-    <div class="register-header">
-      <h1>Create Account</h1>
-      <p>Join the skill exchange community</p>
+      <div class="hero-text">
+        <h1>Trade Skills.<br>Earn Credits.<br>Grow Together.</h1>
+        <p>A community where knowledge has value and everyone can teach, learn, and grow.</p>
+      </div>
+
+      <!-- Custom SVG Illustration of Two People Pair-Learning -->
+      <div class="hero-illustration">
+        <svg viewBox="0 0 500 350" fill="none" xmlns="http://www.w3.org/2000/svg" class="ill-svg">
+          <!-- Background Circles -->
+          <circle cx="250" cy="175" r="140" fill="#eff6ff" />
+          <circle cx="250" cy="175" r="90" fill="#dbeafe" opacity="0.6"/>
+          
+          <!-- Male Figure (left) -->
+          <g transform="translate(100, 110)">
+            <rect x="30" y="70" width="70" height="110" rx="15" fill="#2563eb" /> <!-- Body -->
+            <circle cx="65" cy="40" r="25" fill="#fbcfe8" /> <!-- Head -->
+            <path d="M50,32 Q65,22 80,32" stroke="#1e293b" stroke-width="6" stroke-linecap="round" /> <!-- Hair -->
+            <!-- Laptop representation -->
+            <rect x="75" y="100" width="60" height="8" rx="2" fill="#94a3b8" />
+            <rect x="80" y="75" width="50" height="28" rx="3" fill="#334155" />
+          </g>
+
+          <!-- Female Figure (right) -->
+          <g transform="translate(260, 120)">
+            <rect x="30" y="60" width="70" height="110" rx="15" fill="#10b981" /> <!-- Body -->
+            <circle cx="65" cy="30" r="25" fill="#fed7aa" /> <!-- Head -->
+            <path d="M45,20 Q65,5 85,20" stroke="#1e293b" stroke-width="6" stroke-linecap="round" /> <!-- Hair -->
+            <rect x="-10" y="80" width="30" height="40" rx="5" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2" /> <!-- Book -->
+          </g>
+
+          <!-- Icon Bubbles Floating -->
+          <g transform="translate(225, 40)" class="float-bubble">
+            <circle cx="25" cy="25" r="22" fill="#3b82f6" />
+            <text x="17" y="32" fill="white" font-size="18" font-weight="bold">&lt;/&gt;</text>
+          </g>
+          <g transform="translate(60, 160)" class="float-bubble">
+            <circle cx="20" cy="20" r="18" fill="#10b981" />
+            <text x="13" y="27" fill="white" font-size="16">🎨</text>
+          </g>
+          <g transform="translate(390, 150)" class="float-bubble">
+            <circle cx="22" cy="22" r="20" fill="#f59e0b" />
+            <text x="14" y="29" fill="white" font-size="16">📈</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Feature Badges Checklist -->
+      <div class="features-checklist">
+        <div class="feature-item">
+          <span class="feature-icon bg-blue">👤</span>
+          <div class="feature-info">
+            <h4>Teach Skills</h4>
+            <p>Share what you know and help others.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <span class="feature-icon bg-green">🪙</span>
+          <div class="feature-info">
+            <h4>Earn Credits</h4>
+            <p>Earn credits for teaching and helping others.</p>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <span class="feature-icon bg-purple">💡</span>
+          <div class="feature-info">
+            <h4>Learn Anything</h4>
+            <p>Use credits to learn new skills you need.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="banner-footer">
+        <p>&copy; 2026 SkillExchange. All rights reserved.</p>
+      </div>
     </div>
+  </div>
 
-    @if (errorMessage) {
-      <div class="error-message">{{ errorMessage }}</div>
-    }
+  <!-- Right Side: Register Form -->
+  <div class="auth-form-side">
+    <div class="form-container">
+      <div class="form-card">
+        <div class="form-header">
+          <h2>Create Account</h2>
+          <p>Join the skill exchange community</p>
+        </div>
 
-    <div class="register-form">
-      <div class="form-group">
-        <label for="reg-name">Full Name</label>
-        <input id="reg-name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" [(ngModel)]="name" />
+        @if (errorMessage) {
+          <div class="error-badge">{{ errorMessage }}</div>
+        }
+
+        <div class="input-form">
+          <div class="form-group">
+            <label for="reg-name">Full Name</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input 
+                id="reg-name" 
+                name="name" 
+                type="text" 
+                placeholder="Enter your full name" 
+                autocomplete="name" 
+                [(ngModel)]="name" 
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <div class="input-wrapper">
+              <span class="input-icon">✉️</span>
+              <input 
+                id="reg-email" 
+                name="email" 
+                type="email" 
+                placeholder="Enter your email" 
+                autocomplete="email" 
+                [(ngModel)]="email" 
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-password">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input 
+                id="reg-password" 
+                name="password" 
+                [type]="showPassword ? 'text' : 'password'" 
+                placeholder="Create a password" 
+                autocomplete="new-password" 
+                [(ngModel)]="password" 
+              />
+              <button 
+                type="button" 
+                class="password-toggle" 
+                (click)="togglePasswordVisibility()"
+                [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+              >
+                {{ showPassword ? '👁️' : '🙈' }}
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-skills-have">Skills I Have <span>(comma separated)</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon">🛠️</span>
+              <input 
+                id="reg-skills-have" 
+                name="skillsHave" 
+                type="text" 
+                placeholder="e.g. JavaScript, Guitar, Cooking" 
+                [(ngModel)]="skillsHave" 
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-skills-want">Skills I Want <span>(comma separated)</span></label>
+            <div class="input-wrapper">
+              <span class="input-icon">🎓</span>
+              <input 
+                id="reg-skills-want" 
+                name="skillsWant" 
+                type="text" 
+                placeholder="e.g. Graphic Design, Spanish, Piano" 
+                [(ngModel)]="skillsWant" 
+              />
+            </div>
+          </div>
+
+          <button class="btn-submit" (click)="onRegister()" [disabled]="isLoading">
+            {{ isLoading ? 'Creating Account...' : 'Create Account' }}
+          </button>
+
+          <p class="signup-prompt" style="margin-top: 24px;">
+            Already have an account?
+            <a routerLink="/login">Login here</a>
+          </p>
+        </div>
       </div>
-
-      <div class="form-group">
-        <label for="reg-email">Email Address</label>
-        <input id="reg-email" name="email" type="email" placeholder="Enter your email" autocomplete="email" [(ngModel)]="email" />
-      </div>
-
-      <div class="form-group">
-        <label for="reg-password">Password</label>
-        <input id="reg-password" name="password" type="password" placeholder="Create a password" autocomplete="new-password" [(ngModel)]="password" />
-      </div>
-
-      <div class="form-group">
-        <label for="reg-skills-have">Skills I Have <span>(comma separated)</span></label>
-        <input id="reg-skills-have" name="skillsHave" type="text" placeholder="e.g. JavaScript, Guitar, Cooking" [(ngModel)]="skillsHave" />
-      </div>
-
-      <div class="form-group">
-        <label for="reg-skills-want">Skills I Want <span>(comma separated)</span></label>
-        <input id="reg-skills-want" name="skillsWant" type="text" placeholder="e.g. Graphic Design, Spanish, Piano" [(ngModel)]="skillsWant" />
-      </div>
-
-      <button class="btn-register" (click)="onRegister()" [disabled]="isLoading">
-        {{ isLoading ? 'Creating Account...' : 'Create Account' }}
-      </button>
-
-      <p class="login-link">
-        Already have an account?
-        <a routerLink="/login">Login here</a>
-      </p>
     </div>
-
   </div>
 </div>
+

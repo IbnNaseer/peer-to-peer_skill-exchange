@@ -28,7 +28,7 @@ router.post('/register', async (req, res) => {
 
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
-    res.status(201).json({ token, user: { _id: user._id, id: user._id, name: user.name, email: user.email, credits: user.credits, skillsHave: user.skillsHave, skillsWant: user.skillsWant, bio: user.bio, rating: user.rating } });
+    res.status(201).json({ token, user: { _id: user._id, id: user._id, name: user.name, email: user.email, credits: user.credits, skillsHave: user.skillsHave, skillsWant: user.skillsWant, bio: user.bio, rating: user.rating, photo: user.photo } });
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
@@ -51,7 +51,7 @@ router.post('/login', async (req, res) => {
 
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
-   res.json({ token, user: { _id: user._id, id: user._id, name: user.name, email: user.email, credits: user.credits, skillsHave: user.skillsHave, skillsWant: user.skillsWant, bio: user.bio, rating: user.rating } });
+   res.json({ token, user: { _id: user._id, id: user._id, name: user.name, email: user.email, credits: user.credits, skillsHave: user.skillsHave, skillsWant: user.skillsWant, bio: user.bio, rating: user.rating, photo: user.photo } });
 
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message });

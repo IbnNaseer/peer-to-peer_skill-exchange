@@ -15,8 +15,17 @@ export class Login {
   password = '';
   errorMessage = '';
   isLoading = false;
+  showPassword = false;
 
   constructor(private authService: AuthService, private router: Router) {}
+
+  togglePasswordVisibility() {
+    this.showPassword = !this.showPassword;
+  }
+
+  mockAction(featureName: string) {
+    alert(`"${featureName}" is a mock action for visualization purposes.`);
+  }
 
   onLogin() {
     if (!this.email || !this.password) {

@@ -1,18 +1,28 @@
 <div class="request-container">
-  <div class="request-card">
-
-    <div class="request-header">
-      <h1>Book a Session</h1>
-      @if (teacher) {
-        <p>Send a request to learn from <span>{{ teacher.name }}</span></p>
-      }
+  
+  <!-- Loading Placeholder Skeleton -->
+  @if (!teacher) {
+    <div class="request-card">
+      <div class="skeleton title-skeleton"></div>
+      <div class="skeleton info-skeleton"></div>
+      <div class="skeleton input-skeleton"></div>
+      <div class="skeleton input-skeleton"></div>
+      <div class="skeleton button-skeleton"></div>
     </div>
+  }
 
-    @if (errorMessage) {
-      <div class="error-message">{{ errorMessage }}</div>
-    }
+  <!-- Actual Booking Form -->
+  @if (teacher) {
+    <div class="request-card">
+      <div class="request-header">
+        <h1>Book a Session</h1>
+        <p>Send a request to learn from <span>{{ teacher.name }}</span></p>
+      </div>
 
-    @if (teacher) {
+      @if (errorMessage) {
+        <div class="error-message">{{ errorMessage }}</div>
+      }
+
       <div class="session-info">
         <div class="info-row">
           <span class="info-label">Teacher</span>
@@ -47,6 +57,7 @@
           }
         </select>
       </div>
+
       <div class="info-box">
         <div class="info-icon">ℹ️</div>
         <div class="info-text">
@@ -54,21 +65,22 @@
           <p>Select a skill and introduce yourself. If accepted, the teacher will reply with a proposed meeting date, time, and video link.</p>
         </div>
       </div>
-    }
 
-    <div class="form-group">
-      <label for="req-message">Message to Teacher <span>(highly recommended)</span></label>
-      <textarea
-        id="req-message"
-        name="message"
-        placeholder="Introduce yourself, explain what you'd like to learn, and mention your general availability..."
-        [(ngModel)]="message"
-      ></textarea>
+      <div class="form-group">
+        <label for="req-message">Message to Teacher <span>(highly recommended)</span></label>
+        <textarea
+          id="req-message"
+          name="message"
+          placeholder="Introduce yourself, explain what you'd like to learn, and mention your general availability..."
+          [(ngModel)]="message"
+        ></textarea>
+      </div>
+
+      <button class="btn-send" (click)="sendRequest()" [disabled]="isLoading">
+        {{ isLoading ? 'Sending...' : 'Send Session Request' }}
+      </button>
     </div>
+  }
 
-    <button class="btn-send" (click)="sendRequest()" [disabled]="isLoading">
-      {{ isLoading ? 'Sending...' : 'Send Session Request' }}
-    </button>
-
-  </div>
 </div>
+
