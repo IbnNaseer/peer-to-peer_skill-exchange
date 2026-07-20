@@ -1100,15 +1100,17 @@ export class App implements OnInit {
           });
         }
       } else if (s.status === 'confirmed') {
-        list.push({
-          id: s._id + '_confirmed',
-          icon: '📅',
-          title: 'Session Scheduled',
-          message: `Session for "${s.skill}" with ${partnerName || 'Partner'} is confirmed.`,
-          time: new Date(s.updatedAt),
-          read: readIds.includes(s._id + '_confirmed'),
-          link: ['/session-room', s._id]
-        });
+        if (!isTeacher) {
+          list.push({
+            id: s._id + '_confirmed',
+            icon: '📅',
+            title: 'Session Scheduled',
+            message: `Session for "${s.skill}" with ${partnerName || 'Partner'} is confirmed.`,
+            time: new Date(s.updatedAt),
+            read: readIds.includes(s._id + '_confirmed'),
+            link: ['/session-room', s._id]
+          });
+        }
       } else if (s.status === 'completed') {
         list.push({
           id: s._id + '_completed',
