@@ -1070,7 +1070,8 @@ export class App implements OnInit {
 
   private compileNotifications(sessions: any[], currentUserId: string) {
     const list: any[] = [];
-    const readIds = JSON.parse(localStorage.getItem('read_notif_ids') || '[]');
+    const storageKey = `read_notif_ids_${currentUserId}`;
+    const readIds = JSON.parse(localStorage.getItem(storageKey) || '[]');
 
     sessions.forEach((s: any) => {
       const isTeacher = s.teacherId?._id === currentUserId;
@@ -1188,7 +1189,7 @@ export class App implements OnInit {
   }
 
   clearNotificationsCache() {
-    localStorage.removeItem('read_notif_ids');
+    localStorage.removeItem(`read_notif_ids_${this.currentUserId}`);
     this.updateUserDetails();
     alert('Local notifications read states cache cleared successfully. Recalculating totals.');
   }
@@ -1206,25 +1207,27 @@ export class App implements OnInit {
   }
 
   markAllRead() {
-    const readIds = JSON.parse(localStorage.getItem('read_notif_ids') || '[]');
+    const storageKey = `read_notif_ids_${this.currentUserId}`;
+    const readIds = JSON.parse(localStorage.getItem(storageKey) || '[]');
     this.notifications.forEach(n => {
       if (!readIds.includes(n.id)) {
         readIds.push(n.id);
       }
       n.read = true;
     });
-    localStorage.setItem('read_notif_ids', JSON.stringify(readIds));
+    localStorage.setItem(storageKey, JSON.stringify(readIds));
     this.unreadCount = 0;
     this.cdr.detectChanges();
   }
 
   onNotifClick(notif: any) {
-    const readIds = JSON.parse(localStorage.getItem('read_notif_ids') || '[]');
+    const storageKey = `read_notif_ids_${this.currentUserId}`;
+    const readIds = JSON.parse(localStorage.getItem(storageKey) || '[]');
     if (!readIds.includes(notif.id)) {
       readIds.push(notif.id);
       notif.read = true;
     }
-    localStorage.setItem('read_notif_ids', JSON.stringify(readIds));
+    localStorage.setItem(storageKey, JSON.stringify(readIds));
     this.unreadCount = this.notifications.filter(n => !n.read).length;
     this.showNotifications = false;
     this.router.navigate(notif.link);
