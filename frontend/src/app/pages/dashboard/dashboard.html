@@ -22,7 +22,7 @@
     <!-- Welcome Header & Wallet Widget -->
     <div class="dashboard-hero">
       <div class="hero-welcome">
-        <h1>Welcome back, <span>{{ user?.name }}! 👋</span></h1>
+        <h1>Welcome back, <span>{{ user?.name }}!</span></h1>
         <p>Ready to learn something new today?</p>
       </div>
 
@@ -33,7 +33,7 @@
             <span class="wallet-label">My Credit Balance</span>
             <span class="wallet-value">{{ credits }} <span>Credits</span></span>
           </div>
-          <span class="wallet-icon">💼</span>
+          <span class="wallet-icon icon icon-2xl" style="color:var(--accent)"><svg viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
         </div>
         <button class="btn-wallet" routerLink="/my-sessions">View Sessions</button>
       </div>
@@ -44,7 +44,7 @@
       <!-- Card 1: Upcoming Sessions -->
       <div class="stat-widget border-blue" routerLink="/my-sessions">
         <div class="widget-top">
-          <span class="widget-icon bg-blue">📅</span>
+          <span class="widget-icon bg-blue icon icon-lg"><svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span>
           <span class="widget-value">{{ upcomingCount }}</span>
         </div>
         <div class="widget-bottom">
@@ -56,7 +56,7 @@
       <!-- Card 2: Completed Sessions -->
       <div class="stat-widget border-green" routerLink="/my-sessions">
         <div class="widget-top">
-          <span class="widget-icon bg-green">✅</span>
+          <span class="widget-icon bg-green icon icon-lg"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span>
           <span class="widget-value">{{ completedCount }}</span>
         </div>
         <div class="widget-bottom">
@@ -68,7 +68,7 @@
       <!-- Card 3: Average Rating -->
       <div class="stat-widget border-purple" routerLink="/profile-setup">
         <div class="widget-top">
-          <span class="widget-icon bg-purple">⭐</span>
+          <span class="widget-icon bg-purple icon icon-lg"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
           <span class="widget-value">{{ ratingAverage || '0' }}</span>
         </div>
         <div class="widget-bottom">
@@ -80,7 +80,7 @@
       <!-- Card 4: New Requests -->
       <div class="stat-widget border-orange" routerLink="/my-sessions">
         <div class="widget-top">
-          <span class="widget-icon bg-orange">🎯</span>
+          <span class="widget-icon bg-orange icon icon-lg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
           <span class="widget-value">{{ newRequestsCount }}</span>
         </div>
         <div class="widget-bottom">
@@ -106,13 +106,13 @@
                 @if (getPartnerPhoto(session)) {
                   <img [src]="getPartnerPhoto(session)" alt="avatar" />
                 } @else {
-                  👤
+                  <span class="icon icon-lg" style="color:var(--text-muted)"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
                 }
               </div>
               <div class="session-details">
                 <span class="partner-name">{{ getPartnerName(session) }}</span>
                 <span class="skill-subject">Teaching: {{ session.skill }}</span>
-                <span class="session-time">📅 {{ session.meetingDate | date:'medium' }}</span>
+                <span class="session-time">{{ session.meetingDate | date:'medium' }}</span>
               </div>
               <div class="session-actions">
                 <span class="tag-online">Online</span>
@@ -123,7 +123,7 @@
 
           @if (upcomingSessionsList.length === 0) {
             <div class="empty-feed">
-              <span class="empty-icon">📅</span>
+              <span class="empty-icon icon icon-2xl" style="color:var(--text-muted)"><svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span>
               <p>No upcoming sessions scheduled.</p>
               <a routerLink="/browse" class="btn-browse-trigger">Find a teacher</a>
             </div>
@@ -142,7 +142,7 @@
           @for (activity of recentActivitiesList; track activity.time) {
             <div class="timeline-item">
               <div class="timeline-badge" [class]="activity.colorClass">
-                {{ activity.icon }}
+                <span class="icon icon-sm" [innerHTML]="activity.icon"></span>
               </div>
               <div class="timeline-body">
                 <div class="timeline-header">
@@ -156,7 +156,7 @@
 
           @if (recentActivitiesList.length === 0) {
             <div class="empty-feed">
-              <span class="empty-icon">📈</span>
+              <span class="empty-icon icon icon-2xl" style="color:var(--text-muted)"><svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
               <p>No recent activity logs.</p>
             </div>
           }
@@ -175,18 +175,27 @@
         @for (rec of recommendedSkillsList; track rec.skillName) {
           <div class="skill-rec-card" [routerLink]="['/user', rec.teacherId || '']">
             <div class="rec-card-top">
-              <span class="skill-logo">{{ getSkillRecommendationIcon(rec.skillName) }}</span>
+              <span class="skill-logo" [innerHTML]="getSkillRecommendationIcon(rec.skillName)"></span>
               <div class="rec-skill-info">
                 <h4>{{ rec.skillName }}</h4>
-                <span class="teacher-by">by {{ rec.teacherName }}</span>
+                <div class="teacher-by-container">
+                  <div class="teacher-avatar-mini">
+                    @if (getTeacherPhoto(rec)) {
+                      <img [src]="getTeacherPhoto(rec)" alt="avatar" />
+                    } @else {
+                      <span class="icon icon-xs" style="color:var(--text-muted)"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+                    }
+                  </div>
+                  <span class="teacher-by">by {{ rec.teacherName }}</span>
+                </div>
               </div>
             </div>
             <div class="rec-card-bottom">
               <div class="rec-rating">
-                <span class="stars">⭐ {{ rec.rating }}</span>
+                <span class="stars">★ {{ rec.rating }}</span>
                 <span class="count">({{ rec.reviewsCount }})</span>
               </div>
-              <span class="rec-cost">🪙 {{ rec.credits }} Credit</span>
+              <span class="rec-cost">{{ rec.credits }} Credit</span>
             </div>
           </div>
         }

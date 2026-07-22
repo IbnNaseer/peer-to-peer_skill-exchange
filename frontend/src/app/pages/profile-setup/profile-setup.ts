@@ -124,7 +124,7 @@ export class ProfileSetup implements OnInit {
         if (res.photo && !res.photo.startsWith('data:')) {
           this.previewUrl = `${this.BACKEND_URL}${res.photo}`;
         }
-        this.successMessage = 'Profile updated successfully! ✅';
+        this.successMessage = 'Profile updated successfully!';
         this.isLoading = false;
         this.cdr.detectChanges();
       },

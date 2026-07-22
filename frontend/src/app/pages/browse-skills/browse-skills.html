@@ -11,7 +11,7 @@
       placeholder="Search for a skill e.g. JavaScript, Guitar..."
       [(ngModel)]="searchQuery"
     />
-    <button (click)="search()">🔍 Search</button>
+    <button (click)="search()">Search</button>
   </div>
 
   @if (isLoading) {
@@ -37,7 +37,6 @@
   justify-content: center;
   background-color: #1e1e30;
   flex-shrink: 0;
-  font-size: 2.5rem;
 ">
   @if (user.photo) {
     <img [src]="user.photo" alt="{{ user.name }}" style="
@@ -47,7 +46,7 @@
       border-radius: 50%;
     "/>
   } @else {
-    👤
+    <span class="icon icon-xl" style="color:var(--text-muted)"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
   }
 </div>
         <div class="user-info">
@@ -70,7 +69,7 @@
           </div>
         </div>
         <div class="user-actions">
-          <div class="rating">⭐ {{ user.rating || '0' }}</div>
+          <div class="rating">★ {{ user.rating || '0' }}</div>
           <a [routerLink]="['/user', user._id]" class="btn-view">View Profile</a>
         </div>
       </div>

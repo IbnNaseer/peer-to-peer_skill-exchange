@@ -16,7 +16,6 @@
   justify-content: center;
   background-color: #1e1e30;
   flex-shrink: 0;
-  font-size: 4rem;
 ">
   @if (user.photo) {
     <img [src]="user.photo" alt="{{ user.name }}" style="
@@ -26,14 +25,14 @@
       border-radius: 50%;
     "/>
   } @else {
-    👤
+    <span class="icon icon-2xl" style="color:var(--text-muted)"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
   }
 </div>
       <div class="profile-info">
         <h1>{{ user.name }}</h1>
         <p class="bio">{{ user.bio || 'No bio yet' }}</p>
-        <div class="rating">⭐ {{ user.rating || 0 }} · {{ reviews.length }} reviews</div>
-        <div class="credits">🪙 1 credit per session</div>
+        <div class="rating">★ {{ user.rating || 0 }} · {{ reviews.length }} reviews</div>
+        <div class="credits">1 credit per session</div>
       </div>
     </div>
 
@@ -68,7 +67,7 @@
       @for (review of reviews; track review._id) {
         <div class="review-card">
           <div class="review-header">
-            <span class="reviewer">👤 {{ review.reviewerId?.name }}</span>
+            <span class="reviewer">{{ review.reviewerId?.name }}</span>
             <span class="stars">
               @for (star of [1,2,3,4,5]; track star) {
                 <span [style.color]="star <= review.rating ? '#fbbf24' : '#2e2e4d'">★</span>
@@ -85,7 +84,7 @@
 
     <div class="action-section">
       <a [routerLink]="['/session-request', user._id]" class="btn-book">
-        📅 Book a Session
+        Book a Session
       </a>
     </div>
   }

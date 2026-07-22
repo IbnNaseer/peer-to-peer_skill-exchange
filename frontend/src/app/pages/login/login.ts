@@ -27,6 +27,23 @@ export class Login {
     alert(`"${featureName}" is a mock action for visualization purposes.`);
   }
 
+  onSocialLogin(provider: string) {
+    this.isLoading = true;
+    this.errorMessage = '';
+
+    this.authService.socialLogin(provider).subscribe({
+      next: (res) => {
+        this.authService.saveToken(res.token);
+        this.authService.saveUser(res.user);
+        this.router.navigate(['/dashboard']);
+      },
+      error: (err) => {
+        this.errorMessage = err.error?.message || 'Social login failed. Please try again.';
+        this.isLoading = false;
+      }
+    });
+  }
+
   onLogin() {
     if (!this.email || !this.password) {
       this.errorMessage = 'Please fill in all fields.';

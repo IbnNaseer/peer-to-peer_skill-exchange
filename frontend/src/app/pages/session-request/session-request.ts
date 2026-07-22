@@ -53,7 +53,7 @@ export class SessionRequest implements OnInit {
       message: this.message
     }).subscribe({
       next: () => {
-        alert('Session request sent successfully! 🎉');
+        alert('Session request sent successfully!');
         this.router.navigate(['/my-sessions']);
       },
       error: (err: any) => {

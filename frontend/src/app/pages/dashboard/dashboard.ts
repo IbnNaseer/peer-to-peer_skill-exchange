@@ -1,6 +1,7 @@
 import { Component, OnInit, ViewEncapsulation, ChangeDetectorRef } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { forkJoin } from 'rxjs';
 import { AuthService } from '../../services/auth';
 import { CreditService } from '../../services/credit';
@@ -12,7 +13,7 @@ interface ActivityItem {
   title: string;
   sub: string;
   time: Date;
-  icon: string;
+  icon: SafeHtml;
   colorClass: string;
 }
 
@@ -45,7 +46,8 @@ export class Dashboard implements OnInit {
     private creditService: CreditService,
     private sessionService: SessionService,
     private userService: UserService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private sanitizer: DomSanitizer
   ) {}
 
   ngOnInit() {
@@ -112,7 +114,7 @@ export class Dashboard implements OnInit {
           title: `Credits earned from teaching`,
           sub: `+${tx.amount} Credits earned from session with ${otherPerson || 'Learner'}`,
           time: new Date(tx.createdAt),
-          icon: '🪙',
+          icon: this.sanitizer.bypassSecurityTrustHtml('<svg viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>'),
           colorClass: 'earned'
         });
       } else {
@@ -121,7 +123,7 @@ export class Dashboard implements OnInit {
           title: `Credits spent on learning`,
           sub: `-${tx.amount} Credits spent on session with ${otherPerson || 'Teacher'}`,
           time: new Date(tx.createdAt),
-          icon: '💳',
+          icon: this.sanitizer.bypassSecurityTrustHtml('<svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>'),
           colorClass: 'spent'
         });
       }
@@ -139,7 +141,7 @@ export class Dashboard implements OnInit {
             title: 'Requested a new session',
             sub: `Sent session request for "${s.skill}" to ${partnerName}`,
             time: new Date(s.createdAt),
-            icon: '✉️',
+            icon: this.sanitizer.bypassSecurityTrustHtml('<svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>'),
             colorClass: 'pending'
           });
         } else {
@@ -148,7 +150,7 @@ export class Dashboard implements OnInit {
             title: 'Received session request',
             sub: `${partnerName} requested to learn "${s.skill}" from you`,
             time: new Date(s.createdAt),
-            icon: '🔔',
+            icon: this.sanitizer.bypassSecurityTrustHtml('<svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'),
             colorClass: 'new'
           });
         }
@@ -158,7 +160,7 @@ export class Dashboard implements OnInit {
           title: 'Session confirmed & scheduled',
           sub: `Session for "${s.skill}" scheduled with ${partnerName}`,
           time: new Date(s.updatedAt),
-          icon: '📅',
+          icon: this.sanitizer.bypassSecurityTrustHtml('<svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>'),
           colorClass: 'confirmed'
         });
       } else if (s.status === 'cancelled') {
@@ -167,7 +169,7 @@ export class Dashboard implements OnInit {
           title: 'Session cancelled',
           sub: `Session request for "${s.skill}" was cancelled`,
           time: new Date(s.updatedAt),
-          icon: '❌',
+          icon: this.sanitizer.bypassSecurityTrustHtml('<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>'),
           colorClass: 'cancelled'
         });
       }
@@ -238,24 +240,33 @@ export class Dashboard implements OnInit {
       : `${BACKEND_URL}${photo}`;
   }
 
-  getSkillRecommendationIcon(skillName: string): string {
-    const name = skillName.toLowerCase();
+  getTeacherPhoto(rec: any): string {
+    const photo = rec.teacherPhoto;
+    if (!photo) return '';
+    const BACKEND_URL = 'http://localhost:5000';
+    return photo.startsWith('http') || photo.startsWith('data:')
+      ? photo
+      : `${BACKEND_URL}${photo}`;
+  }
+
+  getSkillRecommendationIcon(skillName: string): SafeHtml {
+    const name = (skillName || '').toLowerCase();
+    const svgWrap = (paths: string) => `<svg viewBox="0 0 24 24" class="icon icon-lg" style="width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;">${paths}</svg>`;
+    let rawSvg = '';
     if (name.includes('js') || name.includes('javascript') || name.includes('node') || name.includes('web')) {
-      return '💻';
+      rawSvg = svgWrap('<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>');
+    } else if (name.includes('design') || name.includes('figma') || name.includes('ui') || name.includes('paint') || name.includes('art')) {
+      rawSvg = svgWrap('<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>');
+    } else if (name.includes('python') || name.includes('code') || name.includes('programming')) {
+      rawSvg = svgWrap('<path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>');
+    } else if (name.includes('guitar') || name.includes('music') || name.includes('piano') || name.includes('sing')) {
+      rawSvg = svgWrap('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>');
+    } else if (name.includes('spanish') || name.includes('english') || name.includes('speak') || name.includes('lang')) {
+      rawSvg = svgWrap('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>');
+    } else {
+      rawSvg = svgWrap('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 1 3-3h7z"/>');
     }
-    if (name.includes('design') || name.includes('figma') || name.includes('ui') || name.includes('paint') || name.includes('art')) {
-      return '🎨';
-    }
-    if (name.includes('python') || name.includes('code') || name.includes('programming')) {
-      return '🐍';
-    }
-    if (name.includes('guitar') || name.includes('music') || name.includes('piano') || name.includes('sing')) {
-      return '🎵';
-    }
-    if (name.includes('spanish') || name.includes('english') || name.includes('speak') || name.includes('lang')) {
-      return '🗣️';
-    }
-    return '💡';
+    return this.sanitizer.bypassSecurityTrustHtml(rawSvg);
   }
 
   formatActivityTime(date: Date): string {

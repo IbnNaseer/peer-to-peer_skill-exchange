@@ -23,11 +23,11 @@ export class LeaveReview implements OnInit {
 
   ratingLabels: { [key: number]: string } = {
     0: 'Click a star to rate',
-    1: '⭐ Poor',
-    2: '⭐⭐ Fair',
-    3: '⭐⭐⭐ Good',
-    4: '⭐⭐⭐⭐ Very Good',
-    5: '⭐⭐⭐⭐⭐ Excellent!'
+    1: 'Poor',
+    2: 'Fair',
+    3: 'Good',
+    4: 'Very Good',
+    5: 'Excellent!'
   };
 
   get ratingLabel(): string {
@@ -83,7 +83,7 @@ export class LeaveReview implements OnInit {
       comment: this.comment
     }).subscribe({
       next: () => {
-        alert('Review submitted successfully! 🎉');
+        alert('Review submitted successfully!');
         this.router.navigate(['/dashboard']);
       },
       error: (err: any) => {

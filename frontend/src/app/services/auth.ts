@@ -22,6 +22,10 @@ export class AuthService {
     return this.http.post(`${this.apiUrl}/login`, data);
   }
 
+  socialLogin(provider: string): Observable<any> {
+    return this.http.post(`${this.apiUrl}/social-login`, { provider });
+  }
+
   getMe(): Observable<any> {
     return this.http.get(`${this.apiUrl}/me`);
   }

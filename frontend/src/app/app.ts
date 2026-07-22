@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef, HostListener } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive, Router } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
+import { DomSanitizer } from '@angular/platform-browser';
 import { AuthService } from './services/auth';
 import { ThemeService } from './services/theme';
 import { SessionService } from './services/session';
@@ -13,54 +14,57 @@ import { CreditService } from './services/credit';
   template: `
     @if (isLoggedIn()) {
       <div class="dashboard-layout">
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar">
+        <!-- Sidebar Backdrop Overlay -->
+        <div class="sidebar-overlay" [class.show]="isSidebarOpen" (click)="closeSidebar()"></div>
+
+        <!-- Sidebar Navigation (Pop-up Drawer) -->
+        <aside class="sidebar" [class.open]="isSidebarOpen">
           <div class="sidebar-brand">
-            <span class="logo-icon">🤝</span>
+            <span class="logo-icon icon icon-lg"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
             <h2>SkillExchange</h2>
           </div>
           
           <nav class="sidebar-menu">
-            <a routerLink="/dashboard" routerLinkActive="active" class="menu-item">
-              <span class="item-icon">🏠</span>
+            <a routerLink="/dashboard" routerLinkActive="active" class="menu-item" (click)="closeSidebar()">
+              <span class="item-icon icon icon-md"><svg viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg></span>
               <span class="item-text">Dashboard</span>
             </a>
             
-            <a routerLink="/browse" routerLinkActive="active" class="menu-item">
-              <span class="item-icon">🔍</span>
+            <a routerLink="/browse" routerLinkActive="active" class="menu-item" (click)="closeSidebar()">
+              <span class="item-icon icon icon-md"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
               <span class="item-text">Browse Skills</span>
             </a>
 
-            <a routerLink="/my-sessions" routerLinkActive="active" class="menu-item">
-              <span class="item-icon">📅</span>
+            <a routerLink="/my-sessions" routerLinkActive="active" class="menu-item" (click)="closeSidebar()">
+              <span class="item-icon icon icon-md"><svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg></span>
               <span class="item-text">My Sessions</span>
             </a>
 
-            <a routerLink="/profile-setup" routerLinkActive="active" class="menu-item">
-              <span class="item-icon">👤</span>
+            <a routerLink="/profile-setup" routerLinkActive="active" class="menu-item" (click)="closeSidebar()">
+              <span class="item-icon icon icon-md"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
               <span class="item-text">Profile</span>
             </a>
 
             <!-- Dynamic Navigation Items Sourced to Real Modals -->
-            <a (click)="openWallet()" class="menu-item">
-              <span class="item-icon">🪙</span>
-              <span class="item-text">Wallet (Credits)</span>
+            <a (click)="openWallet(); closeSidebar()" class="menu-item">
+              <span class="item-icon icon icon-md"><svg viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
+              <span class="item-text">Credits</span>
             </a>
 
-            <a (click)="openMessages()" class="menu-item">
-              <span class="item-icon">✉️</span>
+            <a (click)="openMessages(); closeSidebar()" class="menu-item">
+              <span class="item-icon icon icon-md"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
               <span class="item-text">Messages</span>
             </a>
 
-            <a (click)="openSettings()" class="menu-item">
-              <span class="item-icon">⚙️</span>
+            <a (click)="openSettings(); closeSidebar()" class="menu-item">
+              <span class="item-icon icon icon-md"><svg viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></span>
               <span class="item-text">Settings</span>
             </a>
           </nav>
 
           <div class="sidebar-footer">
             <button class="btn-logout" (click)="logout()">
-              <span class="item-icon">↩️</span>
+              <span class="item-icon icon icon-md"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></span>
               <span class="item-text">Logout</span>
             </button>
           </div>
@@ -71,9 +75,14 @@ import { CreditService } from './services/credit';
           <!-- Top Header Bar -->
           <header class="top-header">
             <div class="header-left">
-              <button class="hamburger-btn" aria-label="Toggle Sidebar">☰</button>
+              <button class="hamburger-btn" (click)="toggleSidebar($event)" aria-label="Toggle Sidebar" title="Navigation Menu">
+                <span class="icon icon-lg"><svg viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></span>
+              </button>
+              <button class="btn-back" (click)="goBack()" title="Go Back" aria-label="Go Back">
+                <span class="icon icon-md"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></span>
+              </button>
               <div class="search-bar">
-                <span class="search-icon">🔍</span>
+                <span class="search-icon icon icon-sm"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
                 <input 
                   type="text" 
                   placeholder="Search skills, users..." 
@@ -89,13 +98,19 @@ import { CreditService } from './services/credit';
                 (click)="themeService.toggleTheme()" 
                 [title]="themeService.isDark() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
               >
-                {{ themeService.isDark() ? '☀️' : '🌙' }}
+                <span class="icon icon-md">
+                  @if (themeService.isDark()) {
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                  } @else {
+                    <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                  }
+                </span>
               </button>
 
               <!-- Notifications Bell & Dropdown -->
               <div class="notifications-container">
                 <button class="notifications-bell" (click)="toggleNotifications($event)" [attr.aria-expanded]="showNotifications">
-                  🔔
+                  <span class="icon icon-md"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
                   @if (unreadCount > 0) {
                     <span class="bell-badge">{{ unreadCount }}</span>
                   }
@@ -112,7 +127,7 @@ import { CreditService } from './services/credit';
                     <div class="dropdown-body">
                       @for (notif of notifications; track notif.id) {
                         <div class="notif-item" [class.unread]="!notif.read" (click)="onNotifClick(notif)">
-                          <span class="notif-icon">{{ notif.icon }}</span>
+                          <span class="notif-icon icon icon-md" [innerHTML]="notif.icon"></span>
                           <div class="notif-info">
                             <span class="notif-title">{{ notif.title }}</span>
                             <p class="notif-msg">{{ notif.message }}</p>
@@ -122,7 +137,7 @@ import { CreditService } from './services/credit';
                       }
                       @if (notifications.length === 0) {
                         <div class="empty-notifications">
-                          <span>🔔</span>
+                          <span class="icon icon-2xl" style="color:var(--text-muted)"><svg viewBox="0 0 24 24"><path d="M8.7 3A6 6 0 0 1 18 8a21.3 21.3 0 0 0 .6 5"/><path d="M17 17H3s3-2 3-9a4.67 4.67 0 0 1 .3-1.7"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line x1="2" x2="22" y1="2" y2="22"/></svg></span>
                           <p>You're all caught up!</p>
                         </div>
                       }
@@ -137,7 +152,7 @@ import { CreditService } from './services/credit';
                   @if (userPhoto) {
                     <img [src]="userPhoto" alt="Avatar" />
                   } @else {
-                    👤
+                    <span class="icon icon-md" style="color:var(--text-muted)"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
                   }
                 </div>
                 <div class="profile-names">
@@ -161,13 +176,13 @@ import { CreditService } from './services/credit';
           <div class="modal-overlay" (click)="closeAllModals()">
             <div class="modal-card" (click)="$event.stopPropagation()">
               <div class="modal-header">
-                <h2>My Wallet</h2>
+                <h2>Credits</h2>
                 <button class="btn-close-modal" (click)="closeAllModals()">&times;</button>
               </div>
               <div class="modal-body">
                 <div class="wallet-balance-box">
                   <span class="label">Available Credits</span>
-                  <span class="value">🪙 {{ credits }}</span>
+                  <span class="value">{{ credits }}</span>
                 </div>
                 
                 <h3 class="history-title">Transaction Ledger</h3>
@@ -175,7 +190,13 @@ import { CreditService } from './services/credit';
                   @for (tx of transactionsList; track tx._id) {
                     <div class="tx-history-item">
                       <div class="tx-left">
-                        <span class="tx-badge">{{ isTxEarned(tx) ? '📥' : '📤' }}</span>
+                        <span class="tx-badge icon icon-sm">
+                          @if (isTxEarned(tx)) {
+                            <svg viewBox="0 0 24 24" style="color:var(--success)"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M21 12h-6"/><path d="M21 8h-4"/><path d="M21 16h-8"/></svg>
+                          } @else {
+                            <svg viewBox="0 0 24 24" style="color:var(--error)"><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="M21 12h-6"/><path d="M21 8h-4"/><path d="M21 16h-8"/></svg>
+                          }
+                        </span>
                         <div class="tx-details">
                           <span class="tx-name">{{ getTxPartnerName(tx) }}</span>
                           <span class="tx-desc">{{ isTxEarned(tx) ? 'Earned from teaching' : 'Spent on learning' }}</span>
@@ -209,7 +230,7 @@ import { CreditService } from './services/credit';
                   @for (conv of conversationsList; track conv._id) {
                     <div class="conversation-item">
                       <div class="conv-left">
-                        <span class="conv-avatar">💬</span>
+                        <span class="conv-avatar icon icon-md"><svg viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
                         <div class="conv-details">
                           <span class="conv-name">{{ getConvPartnerName(conv) }}</span>
                           <span class="conv-skill">Subject: {{ conv.skill }}</span>
@@ -220,7 +241,7 @@ import { CreditService } from './services/credit';
                   }
                   @if (conversationsList.length === 0) {
                     <div class="empty-notifications">
-                      <span>✉️</span>
+                      <span class="icon icon-2xl" style="color:var(--text-muted)"><svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
                       <p>No active scheduled sessions with chatrooms.</p>
                       <a routerLink="/browse" (click)="closeAllModals()" class="btn-clear" style="margin-top:8px;">Find Session Partners</a>
                     </div>
@@ -247,7 +268,11 @@ import { CreditService } from './services/credit';
                       <p class="setting-desc">Switch between Dark and Light color schemes.</p>
                     </div>
                     <button class="btn-setting-toggle" (click)="themeService.toggleTheme()">
-                      {{ themeService.isDark() ? '☀️ Light' : '🌙 Dark' }}
+                      @if (themeService.isDark()) {
+                        <span class="icon icon-sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span> Light
+                      } @else {
+                        <span class="icon icon-sm"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span> Dark
+                      }
                     </button>
                   </div>
 
@@ -288,12 +313,36 @@ import { CreditService } from './services/credit';
       display: flex;
       flex-direction: column;
       height: 100vh;
-      position: sticky;
+      position: fixed;
+      top: 0;
+      left: -280px; /* Hidden offscreen by default */
+      padding: 24px 16px;
+      box-shadow: 4px 0 16px rgba(0,0,0,0.3);
+      z-index: 1100;
+      transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+      &.open {
+        left: 0; /* Slide in drawer */
+      }
+    }
+
+    .sidebar-overlay {
+      position: fixed;
       top: 0;
       left: 0;
-      padding: 24px 16px;
-      box-shadow: 4px 0 10px rgba(0,0,0,0.15);
-      z-index: 100;
+      width: 100vw;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1050;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+      backdrop-filter: blur(2px);
+
+      &.show {
+        opacity: 1;
+        visibility: visible;
+      }
     }
     
     .sidebar-brand {
@@ -306,7 +355,7 @@ import { CreditService } from './services/credit';
     }
     
     .logo-icon {
-      font-size: 1.8rem;
+      color: var(--sidebar-text-active);
     }
     
     .sidebar-brand h2 {
@@ -347,11 +396,11 @@ import { CreditService } from './services/credit';
     }
     
     .item-icon {
-      font-size: 1.25rem;
       display: flex;
       align-items: center;
       justify-content: center;
       width: 24px;
+      color: inherit;
     }
     
     .mock-item {
@@ -403,18 +452,51 @@ import { CreditService } from './services/credit';
     .header-left {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 12px;
       flex-grow: 1;
-      max-width: 500px;
+      max-width: 540px;
+    }
+
+    .btn-back {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-raised);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+
+      &:hover {
+        background-color: var(--accent-dim);
+        color: var(--accent);
+        border-color: var(--accent-border);
+      }
     }
     
     .hamburger-btn {
-      background: none;
-      border: none;
-      font-size: 1.4rem;
-      color: var(--text-secondary);
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--surface-raised);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 10px;
       cursor: pointer;
-      display: none; // Screen width toggler can activate this
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+
+      &:hover {
+        background-color: var(--accent-dim);
+        color: var(--accent);
+        border-color: var(--accent-border);
+      }
     }
     
     .search-bar {
@@ -996,6 +1078,7 @@ export class App implements OnInit {
   notifications: any[] = [];
   unreadCount = 0;
   currentUserId = '';
+  isSidebarOpen = false;
 
   // Modal Control Flags
   showWallet = false;
@@ -1015,7 +1098,9 @@ export class App implements OnInit {
     public themeService: ThemeService,
     private sessionService: SessionService,
     private creditService: CreditService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private sanitizer: DomSanitizer,
+    private location: Location
   ) {}
 
   ngOnInit() {
@@ -1081,7 +1166,7 @@ export class App implements OnInit {
         if (!isTeacher) {
           list.push({
             id: s._id + '_pending',
-            icon: '✉️',
+            icon: this.sanitizer.bypassSecurityTrustHtml('<svg viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>'),
             title: 'Request Sent',
             message: `You requested to learn "${s.skill}" from ${partnerName || 'Teacher'}.`,
             time: new Date(s.createdAt),
@@ -1091,7 +1176,7 @@ export class App implements OnInit {
         } else {
           list.push({
             id: s._id + '_pending',
-            icon: '🔔',
+            icon: this.sanitizer.bypassSecurityTrustHtml('<svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'),
             title: 'New Session Request',
             message: `${partnerName || 'Learner'} wants to learn "${s.skill}" from you.`,
             time: new Date(s.createdAt),
@@ -1103,7 +1188,7 @@ export class App implements OnInit {
         if (!isTeacher) {
           list.push({
             id: s._id + '_confirmed',
-            icon: '📅',
+            icon: this.sanitizer.bypassSecurityTrustHtml('<svg viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>'),
             title: 'Session Scheduled',
             message: `Session for "${s.skill}" with ${partnerName || 'Partner'} is confirmed.`,
             time: new Date(s.updatedAt),
@@ -1114,7 +1199,7 @@ export class App implements OnInit {
       } else if (s.status === 'completed') {
         list.push({
           id: s._id + '_completed',
-          icon: '✅',
+          icon: this.sanitizer.bypassSecurityTrustHtml('<svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>'),
           title: 'Session Completed',
           message: `Session for "${s.skill}" with ${partnerName || 'Partner'} completed. Leave a review!`,
           time: new Date(s.updatedAt),
@@ -1246,6 +1331,19 @@ export class App implements OnInit {
       this.router.navigate(['/browse'], { queryParams: { q: value.trim() } });
       event.target.value = '';
     }
+  }
+
+  toggleSidebar(event?: Event) {
+    if (event) event.stopPropagation();
+    this.isSidebarOpen = !this.isSidebarOpen;
+  }
+
+  closeSidebar() {
+    this.isSidebarOpen = false;
+  }
+
+  goBack() {
+    this.location.back();
   }
 
   logout() {

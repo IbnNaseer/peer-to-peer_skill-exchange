@@ -24,7 +24,7 @@
   <div class="sessions-list">
     @for (session of filteredSessions; track session._id) {
       <div class="session-card">
-        <div class="session-avatar">👤</div>
+        <div class="session-avatar"><span class="icon icon-lg" style="color:var(--text-muted)"><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span></div>
         <div class="session-info">
           <h3>{{ session.skill }}</h3>
           <p class="session-person">
@@ -33,9 +33,9 @@
           </p>
           <p class="session-date">
             @if (session.meetingDate) {
-              📅 {{ session.meetingDate | date: 'medium' }}
+              {{ session.meetingDate | date: 'medium' }}
             } @else {
-              📅 To be scheduled
+              To be scheduled
             }
           </p>
         </div>
