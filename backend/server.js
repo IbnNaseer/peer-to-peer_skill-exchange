@@ -6,6 +6,9 @@ const cors = require('cors');
 const path = require('path');
 require('dotenv').config();
 
+const { initDualDatabase, dualWritePlugin } = require('./dualDbSync');
+mongoose.plugin(dualWritePlugin);
+
 const app = express();
 
 // Middleware
@@ -46,11 +49,12 @@ const PORT = process.env.PORT || 5000;
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
-    console.log('✅ MongoDB connected');
+    console.log('✅ Primary Local MongoDB connected');
+    initDualDatabase(process.env.CLOUD_MONGO_URI);
     app.listen(PORT, () => {
       console.log(`✅ Server running on port ${PORT}`);
     });
   })
   .catch((err) => {
-    console.error('❌ MongoDB connection error:', err);
+    console.error('❌ Primary MongoDB connection error:', err);
   });
