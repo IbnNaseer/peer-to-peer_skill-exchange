@@ -4,7 +4,6 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
-// Register
 router.post('/register', async (req, res) => {
   try {
     const { name, email, password, skillsHave, skillsWant } = req.body;
@@ -28,13 +27,26 @@ router.post('/register', async (req, res) => {
 
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
-    res.status(201).json({ token, user: { _id: user._id, id: user._id, name: user.name, email: user.email, credits: user.credits, skillsHave: user.skillsHave, skillsWant: user.skillsWant, bio: user.bio, rating: user.rating, photo: user.photo } });
+    res.status(201).json({
+      token,
+      user: {
+        _id: user._id,
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        credits: user.credits,
+        skillsHave: user.skillsHave,
+        skillsWant: user.skillsWant,
+        bio: user.bio,
+        rating: user.rating,
+        photo: user.photo
+      }
+    });
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 });
 
-// Login
 router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -51,17 +63,29 @@ router.post('/login', async (req, res) => {
 
     const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 
-   res.json({ token, user: { _id: user._id, id: user._id, name: user.name, email: user.email, credits: user.credits, skillsHave: user.skillsHave, skillsWant: user.skillsWant, bio: user.bio, rating: user.rating, photo: user.photo } });
-
+    res.json({
+      token,
+      user: {
+        _id: user._id,
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        credits: user.credits,
+        skillsHave: user.skillsHave,
+        skillsWant: user.skillsWant,
+        bio: user.bio,
+        rating: user.rating,
+        photo: user.photo
+      }
+    });
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 });
 
-// Social Login (Google / GitHub)
 router.post('/social-login', async (req, res) => {
   try {
-    const { provider } = req.body; // 'google' or 'github'
+    const { provider } = req.body;
 
     const isGoogle = provider === 'google';
     const email = isGoogle ? 'google.user@skillexchange.com' : 'github.user@skillexchange.com';
@@ -106,7 +130,6 @@ router.post('/social-login', async (req, res) => {
   }
 });
 
-// Get current user
 router.get('/me', require('../middleware/auth'), async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select('-password');

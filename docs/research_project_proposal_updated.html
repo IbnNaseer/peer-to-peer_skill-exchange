@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Research Project Proposal - SkillExchange</title>
+<style>
+  @page {
+    size: A4;
+    margin: 20mm;
+  }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.5;
+    color: #000;
+    margin: 0;
+    padding: 0;
+  }
+  .title-page {
+    text-align: center;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 85vh;
+  }
+  .title-page h1 { font-size: 16pt; margin-bottom: 5px; text-transform: uppercase; font-weight: bold; }
+  .title-page h2 { font-size: 14pt; margin-bottom: 5px; font-weight: bold; }
+  .title-page h3 { font-size: 13pt; margin-bottom: 25px; font-weight: normal; }
+  .title-page h4 { font-size: 15pt; margin-top: 30px; margin-bottom: 10px; font-weight: bold; }
+  .title-page .doc-title { font-size: 14pt; font-weight: bold; margin: 20px 0; }
+  .meta-block { margin-top: 30px; font-size: 12pt; }
+  .meta-block strong { font-weight: bold; }
+  
+  h2.section-header {
+    font-size: 14pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #000;
+    padding-bottom: 4px;
+    page-break-after: avoid;
+  }
+  h3.subsection-header {
+    font-size: 12pt;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+  }
+  p {
+    text-align: justify;
+    text-indent: 0.5in;
+    margin-bottom: 12px;
+  }
+  ul, ol {
+    margin-bottom: 12px;
+    padding-left: 0.75in;
+  }
+  li {
+    margin-bottom: 6px;
+    text-align: justify;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+  table, th, td {
+    border: 1px solid #333;
+  }
+  th, td {
+    padding: 8px 10px;
+    text-align: left;
+  }
+  th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+  }
+  .abstract-box {
+    margin: 30px 0;
+    padding: 15px;
+    border: 1px solid #999;
+    background-color: #fafafa;
+  }
+  .keywords {
+    font-style: italic;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+
+<div class="title-page">
+  <h1>FEDERAL UNIVERSITY DUTSE</h1>
+  <h2>FACULTY OF COMPUTING</h2>
+  <h2>DEPARTMENT OF SOFTWARE ENGINEERING</h2>
+  <br>
+  <h3>RESEARCH PROJECT PROPOSAL</h3>
+  <br>
+  <div class="doc-title">
+    Peer-to-Peer Skill Exchange Platform:<br>
+    A Web-Based System for Trading Skills Using a Virtual Credit System
+  </div>
+  <br><br>
+  <div class="meta-block">
+    Submitted by:<br>
+    <strong>Hussaini Nasir Shuaibu</strong><br>
+    FCP/CSE/22/1060
+  </div>
+  <br>
+  <div class="meta-block">
+    Supervisor:<br>
+    <strong>Engr. Shamsudden Abubakar</strong>
+  </div>
+  <br><br>
+  <div class="meta-block">
+    Department of Software Engineering<br>
+    Faculty of Computing<br>
+    Federal University Dutse, Jigawa State, Nigeria<br><br>
+    June 2026
+  </div>
+</div>
+
+<h2 class="section-header">ABSTRACT</h2>
+<div class="abstract-box">
+  <p style="text-indent:0;">This research proposes the design, development, and enhancement of a Peer-to-Peer Skill Exchange Platform — a web-based system that enables university students to trade skills with one another through a virtual credit economy, eliminating monetary payment barriers. The platform allows users to earn virtual credits by teaching skills to peers and subsequently spend those credits to receive instruction from others, creating a self-sustaining, community-driven learning ecosystem.</p>
+  <p style="text-indent:0;">The system is implemented using the MEAN stack (MongoDB, Express.js 5, Angular 21, and Node.js), featuring single-click social authentication (Google & GitHub), dynamic skill profiling, session booking with scheduled video links, real-time status auto-sync polling, in-room chat with Multer file attachment sharing, learner cancellation penalties, vector SVG icons, and a dual-database architecture supporting background replication to MongoDB Atlas. The study adopts a Design and Development Research (DDR) methodology guided by the Software Development Life Cycle (SDLC).</p>
+  <p style="text-indent:0;">The expected outcome is a production-ready web application across eleven screens, a secure RESTful API with seventeen endpoints, and a functional credit ledger with automated credit transfers and penalty rules.</p>
+  <div class="keywords"><strong>Keywords:</strong> Peer-to-peer learning, skill exchange platform, virtual credit system, collaborative learning, Angular 21, Express 5, JWT & Social Auth, MongoDB Atlas replication.</div>
+</div>
+
+<h2 class="section-header">CHAPTER ONE: INTRODUCTION</h2>
+<h3 class="subsection-header">1.0 Background of the Study</h3>
+<p>Access to quality education and skill development continues to be constrained by financial barriers, particularly among university students in resource-limited settings. The rapid proliferation of digital technologies has created new opportunities for peer-based learning, yet the majority of existing platforms continue to operate on monetary payment models that exclude large segments of potential learners (Chavan et al., 2026; Kale et al., 2025). This economic gatekeeping limits participation and perpetuates inequalities in knowledge access, particularly in developing-country university environments where learners may possess valuable expertise but lack resources to engage with formal training services.</p>
+<p>Peer-to-peer (P2P) learning has been widely recognised as a viable and effective complement to formal education. Recent scholarship demonstrates that technology-mediated collaborative learning significantly improves student engagement, academic performance, and peer knowledge exchange (Noroozi et al., 2025; Iqlima et al., 2025). Ahmad et al. (2023) provided a systematic review of Social Exchange Theory across 3,649 studies, confirming that reciprocal benefit — the expectation that contributing value to others generates proportional return — is one of the most robust predictors of sustained participation in community-based exchange systems. This theoretical insight underpins the credit-based economy proposed in the present study.</p>
+
+<h3 class="subsection-header">1.1 Statement of the Problem</h3>
+<p>University students frequently possess specialised skills that their peers could benefit from, yet no structured, free, and accountable platform exists within Nigerian academic communities to facilitate organised, incentivised skill exchange. Four inter-related problems have been identified from both empirical literature and direct observation:</p>
+<ul>
+  <li><strong>Financial Barrier:</strong> Subscription and fee-based e-learning platforms exclude students with limited financial resources.</li>
+  <li><strong>Lack of Structure in Informal Channels:</strong> Social media groups lack session scheduling, status tracking, and accountability mechanisms.</li>
+  <li><strong>Absence of Trust Mechanisms:</strong> Without transparent rating systems and reputation scores, users cannot evaluate partner credibility.</li>
+  <li><strong>Lack of Incentive & Cancellation Accountability:</strong> Voluntarism fails to sustain participation, while absent cancellation penalties lead to high no-show rates.</li>
+</ul>
+
+<h3 class="subsection-header">1.2 Aim and Objectives</h3>
+<p><strong>Aim:</strong> To design and develop a web-based Peer-to-Peer Skill Exchange Platform that enables university students to trade skills through a fair, transparent, and structured virtual credit system.</p>
+<p><strong>Objectives:</strong></p>
+<ol>
+  <li>Implement user registration, single-click social auth (Google & GitHub), and skill profiles.</li>
+  <li>Develop a virtual credit economy supporting automated completion transfers and learner cancellation penalties.</li>
+  <li>Build a real-time virtual Session Room featuring status auto-sync polling and chat file attachment uploads.</li>
+  <li>Implement a 1-5 star rating and review module for community accountability.</li>
+</ol>
+
+<h2 class="section-header">CHAPTER TWO: LITERATURE REVIEW</h2>
+<p>The literature review synthesises existing studies across P2P learning (Noroozi et al., 2025; Iqlima et al., 2025), non-monetary skill exchange platforms (Kale et al., 2025; Revathi et al., 2026; Chavan et al., 2026; Othman et al., 2023), virtual credit economies (Ajaykrishnan, 2026), and trust/reputation systems.</p>
+
+<h2 class="section-header">CHAPTER THREE: RESEARCH METHODOLOGY</h2>
+<h3 class="subsection-header">3.1 System Architecture & Tech Stack</h3>
+<p>The system uses a 3-tier architecture: Angular 21 frontend, Express 5 / Node.js backend, and dual local MongoDB + MongoDB Atlas cloud replication database storage.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Technology</th>
+      <th>Version</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Frontend Framework</td><td>Angular</td><td>21.2.13</td><td>Component rendering & signals state management</td></tr>
+    <tr><td>Backend Runtime</td><td>Node.js</td><td>24.16.0</td><td>Server-side JavaScript execution</td></tr>
+    <tr><td>Backend Framework</td><td>Express.js</td><td>5.2.1</td><td>REST API routing & middleware</td></tr>
+    <tr><td>Database</td><td>MongoDB / Atlas</td><td>8.0.23</td><td>Dual local primary & cloud replica storage</td></tr>
+    <tr><td>Authentication</td><td>JWT & Social Auth</td><td>9.0.3</td><td>7-day JWT + Single-Click Google/GitHub login</td></tr>
+    <tr><td>File Uploads</td><td>Multer</td><td>1.4.5</td><td>Profile photo and session chat attachment storage</td></tr>
+    <tr><td>Icon System</td><td>Lucide SVG Vector</td><td>Latest</td><td>Sanitized SVG icons via DomSanitizer</td></tr>
+  </tbody>
+</table>
+
+<h2 class="section-header">CONCLUSION</h2>
+<p>This proposal outlines the technical rationale, objectives, and implementation methodology for a Peer-to-Peer Skill Exchange Platform. The updated scope incorporates single-click social authentication, real-time status auto-sync polling, in-room chat file attachments, vector SVG iconography, learner cancellation penalty rules, and background cloud replication to MongoDB Atlas — offering a complete, production-grade reference implementation for community-based peer learning ecosystems.</p>
+
+</body>
+</html>

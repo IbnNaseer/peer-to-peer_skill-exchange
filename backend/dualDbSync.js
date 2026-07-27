@@ -2,49 +2,33 @@ const mongoose = require('mongoose');
 
 let cloudConn = null;
 
-/**
- * Initializes secondary background connection to Cloud MongoDB Atlas for dual-write backups.
- */
 function initDualDatabase(cloudUri) {
-  if (!cloudUri) {
-    console.log('ℹ️ CLOUD_MONGO_URI not set. Running in local-only database mode.');
-    return;
-  }
+  if (!cloudUri) return;
 
   try {
     cloudConn = mongoose.createConnection(cloudUri);
 
     cloudConn.on('connected', () => {
-      console.log('⚡ Cloud Atlas MongoDB connected (Background Dual-Write Sync Active)');
+      console.log('Cloud Atlas background sync connected');
     });
 
     cloudConn.on('error', (err) => {
-      console.warn('⚠️ Cloud Atlas sync notice (Local DB operating normally):', err.message);
+      console.warn('Cloud Atlas sync warning:', err.message);
     });
   } catch (err) {
-    console.warn('⚠️ Could not initialize Cloud Atlas background sync:', err.message);
+    console.warn('Unable to initialize Cloud Atlas sync:', err.message);
   }
 }
 
-/**
- * Asynchronously syncs local database operations to Cloud Atlas without blocking local user response times.
- */
 async function syncToCloud(modelName, action, docOrId) {
   if (!cloudConn || cloudConn.readyState !== 1 || !modelName) return;
 
-  // Run in background setImmediate to ensure 0 impact on main thread
   setImmediate(async () => {
     try {
-      // Get or register model on Cloud connection
       const localModel = mongoose.models[modelName];
       if (!localModel) return;
 
-      let CloudModel;
-      if (cloudConn.models[modelName]) {
-        CloudModel = cloudConn.models[modelName];
-      } else {
-        CloudModel = cloudConn.model(modelName, localModel.schema);
-      }
+      const CloudModel = cloudConn.models[modelName] || cloudConn.model(modelName, localModel.schema);
 
       if (action === 'save') {
         const plainObj = docOrId.toObject ? docOrId.toObject() : docOrId;
@@ -59,14 +43,11 @@ async function syncToCloud(modelName, action, docOrId) {
         await CloudModel.deleteOne({ _id: docOrId });
       }
     } catch (err) {
-      console.warn(`⚠️ Cloud Atlas sync notice [${modelName} ${action}]:`, err.message);
+      console.warn(`Cloud Atlas sync error [${modelName} ${action}]:`, err.message);
     }
   });
 }
 
-/**
- * Global Mongoose Plugin for automatic dual-write synchronization.
- */
 function dualWritePlugin(schema) {
   schema.post('save', function (doc) {
     if (this.constructor && this.constructor.modelName) {
@@ -97,9 +78,7 @@ function dualWritePlugin(schema) {
           syncToCloud(model.modelName, 'save', updatedDoc);
         }
       }
-    } catch (err) {
-      // Ignore background sync query errors
-    }
+    } catch (err) {}
   });
 
   schema.post(['findOneAndDelete', 'deleteOne', 'deleteMany', 'findByIdAndDelete'], function (res) {
@@ -116,9 +95,7 @@ function dualWritePlugin(schema) {
       if (targetId) {
         syncToCloud(model.modelName, 'delete', targetId);
       }
-    } catch (err) {
-      // Ignore background delete sync errors
-    }
+    } catch (err) {}
   });
 }
 

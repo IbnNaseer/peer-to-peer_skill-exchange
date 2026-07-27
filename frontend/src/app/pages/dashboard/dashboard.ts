@@ -30,13 +30,11 @@ export class Dashboard implements OnInit {
   credits: number = 0;
   isLoading = true;
 
-  // Stats Card Totals
   upcomingCount = 0;
   completedCount = 0;
   ratingAverage = 0;
   newRequestsCount = 0;
 
-  // Lists
   upcomingSessionsList: any[] = [];
   recentActivitiesList: ActivityItem[] = [];
   recommendedSkillsList: any[] = [];
@@ -69,24 +67,18 @@ export class Dashboard implements OnInit {
       next: ({ credits, sessions, history, users }) => {
         this.credits = credits.credits;
 
-        // 1. Compile Stats
         this.upcomingCount = sessions.filter((s: any) => s.status === 'confirmed').length;
         this.completedCount = sessions.filter((s: any) => s.status === 'completed').length;
         
-        // New requests are pending requests where the current user is the teacher
         this.newRequestsCount = sessions.filter((s: any) => 
           s.status === 'pending' && s.teacherId?._id === currentUserId
         ).length;
 
-        // 2. Upcoming Sessions List (confirmed ones, max 3)
         this.upcomingSessionsList = sessions
           .filter((s: any) => s.status === 'confirmed')
           .slice(0, 3);
 
-        // 3. Dynamic Recent Activity Timeline
         this.compileActivityFeed(sessions, history, currentUserId);
-
-        // 4. Dynamic Recommended Skills (Filter other users, pick a couple of their skills Have)
         this.compileRecommendations(users, currentUserId);
 
         this.isLoading = false;
@@ -103,7 +95,6 @@ export class Dashboard implements OnInit {
   private compileActivityFeed(sessions: any[], history: any[], currentUserId: string) {
     const activities: ActivityItem[] = [];
 
-    // Map credit transactions
     history.forEach((tx: any) => {
       const isEarned = tx.toUserId?._id === currentUserId || tx.toUserId === currentUserId;
       const otherPerson = isEarned ? tx.fromUserId?.name : tx.toUserId?.name;
@@ -129,7 +120,6 @@ export class Dashboard implements OnInit {
       }
     });
 
-    // Map important session changes
     sessions.forEach((s: any) => {
       const isLearner = s.learnerId?._id === currentUserId;
       const partnerName = isLearner ? s.teacherId?.name : s.learnerId?.name;
@@ -175,7 +165,6 @@ export class Dashboard implements OnInit {
       }
     });
 
-    // Sort descending by date, slice to top 5
     this.recentActivitiesList = activities
       .sort((a, b) => b.time.getTime() - a.time.getTime())
       .slice(0, 5);
@@ -184,7 +173,6 @@ export class Dashboard implements OnInit {
   private compileRecommendations(users: any[], currentUserId: string) {
     const recommendations: any[] = [];
 
-    // Filter out current user and grab people with skills
     const otherUsers = users.filter((u: any) => u._id !== currentUserId && u.id !== currentUserId);
 
     otherUsers.forEach((u: any) => {
@@ -196,14 +184,13 @@ export class Dashboard implements OnInit {
             teacherPhoto: u.photo,
             teacherId: u._id,
             rating: u.rating || 4.5,
-            reviewsCount: 12 + Math.floor(Math.random() * 20), // mock clean review counts
+            reviewsCount: 12 + Math.floor(Math.random() * 20),
             credits: 1
           });
         });
       }
     });
 
-    // Default mock recommendations in case database is empty
     if (recommendations.length === 0) {
       this.recommendedSkillsList = [
         { skillName: 'JavaScript Basics', teacherName: 'Ali Raza', rating: 4.7, reviewsCount: 32, credits: 1 },
@@ -212,7 +199,6 @@ export class Dashboard implements OnInit {
         { skillName: 'Python Fundamentals', teacherName: 'Usman K.', rating: 4.6, reviewsCount: 30, credits: 1 }
       ];
     } else {
-      // Pick up to 6 recommended skills randomly to make it dynamic
       this.recommendedSkillsList = recommendations
         .sort(() => 0.5 - Math.random())
         .slice(0, 6);

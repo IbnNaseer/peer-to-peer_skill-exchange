@@ -4,7 +4,6 @@
   background-color: var(--bg);
 }
 
-// Left side banner style
 .auth-banner {
   width: 55%;
   background: radial-gradient(circle at 10% 20%, #1e293b 0%, #0b1320 90%);
@@ -142,7 +141,6 @@
   padding-top: 16px;
 }
 
-// Right side form style
 .auth-form-side {
   width: 45%;
   background-color: var(--bg);
@@ -360,7 +358,6 @@
   }
 }
 
-// Responsive Settings
 @media (max-width: 1024px) {
   .auth-banner {
     display: none;

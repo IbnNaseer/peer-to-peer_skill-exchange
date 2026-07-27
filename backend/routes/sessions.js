@@ -5,7 +5,6 @@ const Transaction = require('../models/Transaction');
 const User = require('../models/User');
 const auth = require('../middleware/auth');
 
-// Create session request
 router.post('/', auth, async (req, res) => {
   try {
     const { teacherId, skill, message } = req.body;
@@ -22,7 +21,6 @@ router.post('/', auth, async (req, res) => {
   }
 });
 
-// Get my sessions
 router.get('/my', auth, async (req, res) => {
   try {
     const sessions = await Session.find({
@@ -36,7 +34,6 @@ router.get('/my', auth, async (req, res) => {
   }
 });
 
-// Confirm session (Teacher sets date and link)
 router.put('/:id/confirm', auth, async (req, res) => {
   try {
     const { meetingDate, meetingLink } = req.body;
@@ -51,28 +48,21 @@ router.put('/:id/confirm', auth, async (req, res) => {
   }
 });
 
-// Complete session + transfer credits
 router.put('/:id/complete', auth, async (req, res) => {
   try {
     const session = await Session.findById(req.params.id);
     if (!session) return res.status(404).json({ message: 'Session not found' });
 
-    // Prevent completing already completed sessions
     if (session.status === 'completed') {
       return res.status(400).json({ message: 'Session already completed' });
     }
 
-    // Update session status
     session.status = 'completed';
     await session.save();
 
-    // Deduct 1 credit from learner
     await User.findByIdAndUpdate(session.learnerId, { $inc: { credits: -1 } });
-
-    // Add 1 credit to teacher
     await User.findByIdAndUpdate(session.teacherId, { $inc: { credits: 1 } });
 
-    // Create transaction records
     await Transaction.create({
       fromUserId: session.learnerId,
       toUserId: session.teacherId,
@@ -94,7 +84,7 @@ router.put('/:id/complete', auth, async (req, res) => {
     res.status(500).json({ message: 'Server error' });
   }
 });
-// Cancel session
+
 router.put('/:id/cancel', auth, async (req, res) => {
   try {
     const session = await Session.findById(req.params.id);
@@ -108,15 +98,10 @@ router.put('/:id/cancel', auth, async (req, res) => {
     session.status = 'cancelled';
     await session.save();
 
-    // If it was confirmed and the caller is the learner, perform credit penalty
     if (previousStatus === 'confirmed' && session.learnerId.toString() === req.user.id) {
-      // Deduct 1 credit from learner
       await User.findByIdAndUpdate(session.learnerId, { $inc: { credits: -1 } });
-      
-      // Add 1 credit to teacher
       await User.findByIdAndUpdate(session.teacherId, { $inc: { credits: 1 } });
       
-      // Create transaction records
       await Transaction.create({
         fromUserId: session.learnerId,
         toUserId: session.teacherId,
@@ -139,7 +124,7 @@ router.put('/:id/cancel', auth, async (req, res) => {
     res.status(500).json({ message: 'Server error' });
   }
 });
-// Update meeting link
+
 router.put('/:id/link', auth, async (req, res) => {
   try {
     const { meetingLink } = req.body;

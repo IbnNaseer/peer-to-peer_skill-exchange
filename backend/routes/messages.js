@@ -4,12 +4,10 @@ const Message = require('../models/Message');
 const Session = require('../models/Session');
 const auth = require('../middleware/auth');
 
-// Get all messages for a specific session
 router.get('/:sessionId', auth, async (req, res) => {
   try {
     const { sessionId } = req.params;
 
-    // Optional: verify the user is part of the session
     const session = await Session.findById(sessionId);
     if (!session) {
       return res.status(404).json({ message: 'Session not found' });
@@ -21,7 +19,7 @@ router.get('/:sessionId', auth, async (req, res) => {
 
     const messages = await Message.find({ sessionId })
       .populate('senderId', 'name photo')
-      .sort({ createdAt: 1 }); // Oldest first
+      .sort({ createdAt: 1 });
 
     res.json(messages);
   } catch (error) {
@@ -29,7 +27,6 @@ router.get('/:sessionId', auth, async (req, res) => {
   }
 });
 
-// Post a new message to a session
 router.post('/:sessionId', auth, async (req, res) => {
   try {
     const { sessionId } = req.params;
@@ -56,8 +53,6 @@ router.post('/:sessionId', auth, async (req, res) => {
     });
 
     await message.save();
-
-    // Populate sender info before returning so frontend can display it immediately
     await message.populate('senderId', 'name photo');
 
     res.status(201).json(message);

@@ -4,7 +4,6 @@ const User = require('../models/User');
 const Transaction = require('../models/Transaction');
 const auth = require('../middleware/auth');
 
-// Get current credit balance
 router.get('/my', auth, async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select('credits');
@@ -14,7 +13,6 @@ router.get('/my', auth, async (req, res) => {
   }
 });
 
-// Get transaction history
 router.get('/history', auth, async (req, res) => {
   try {
     const transactions = await Transaction.find({

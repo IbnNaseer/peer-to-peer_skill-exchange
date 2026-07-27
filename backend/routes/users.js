@@ -4,7 +4,6 @@ const User = require('../models/User');
 const Review = require('../models/Review');
 const auth = require('../middleware/auth');
 
-// Get all users (optionally filtered by ?skill=)
 router.get('/', async (req, res) => {
   try {
     const { skill } = req.query;
@@ -28,7 +27,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// Get user by ID
 router.get('/:id', async (req, res) => {
   try {
     const user = await User.findById(req.params.id).select('-password');
@@ -39,7 +37,6 @@ router.get('/:id', async (req, res) => {
   }
 });
 
-// Update user profile (including base64 photo)
 router.put('/:id', auth, async (req, res) => {
   try {
     const { name, bio, skillsHave, skillsWant, photo } = req.body;
@@ -65,7 +62,6 @@ router.put('/:id', auth, async (req, res) => {
   }
 });
 
-// Get reviews for a user
 router.get('/:id/reviews', async (req, res) => {
   try {
     const reviews = await Review.find({ revieweeId: req.params.id })

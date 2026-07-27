@@ -20,13 +20,11 @@ export class SessionRoom implements OnInit, OnDestroy, AfterViewChecked {
   isTeacher = false;
   currentUserId = '';
 
-  // Chat variables
   messages: any[] = [];
   newMessage = '';
   selectedFile: File | null = null;
   isSending = false;
   
-  // Link editing variables
   isEditingLink = false;
   newMeetingLink = '';
   isSavingLink = false;
@@ -60,7 +58,6 @@ export class SessionRoom implements OnInit, OnDestroy, AfterViewChecked {
           if (this.session) {
             this.isTeacher = this.session.teacherId?._id === this.currentUserId;
             this.loadMessages();
-            // Start polling every 3 seconds for messages and status checks
             this.pollInterval = setInterval(() => {
               this.loadMessages();
               this.checkSessionStatus();
@@ -98,7 +95,6 @@ export class SessionRoom implements OnInit, OnDestroy, AfterViewChecked {
     if (!this.session) return;
     this.messageService.getMessages(this.session._id).subscribe({
       next: (msgs: any[]) => {
-        // Only scroll to bottom if new messages arrived
         if (msgs.length > this.messages.length) {
           this.shouldScrollToBottom = true;
         }
@@ -200,7 +196,6 @@ export class SessionRoom implements OnInit, OnDestroy, AfterViewChecked {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
       const file = input.files[0];
-      // 10MB limit
       if (file.size > 10 * 1024 * 1024) {
         alert('File size exceeds 10MB limit.');
         return;

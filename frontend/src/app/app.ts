@@ -14,10 +14,8 @@ import { CreditService } from './services/credit';
   template: `
     @if (isLoggedIn()) {
       <div class="dashboard-layout">
-        <!-- Sidebar Backdrop Overlay -->
         <div class="sidebar-overlay" [class.show]="isSidebarOpen" (click)="closeSidebar()"></div>
 
-        <!-- Sidebar Navigation (Pop-up Drawer) -->
         <aside class="sidebar" [class.open]="isSidebarOpen">
           <div class="sidebar-brand">
             <span class="logo-icon icon icon-lg"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
@@ -45,7 +43,6 @@ import { CreditService } from './services/credit';
               <span class="item-text">Profile</span>
             </a>
 
-            <!-- Dynamic Navigation Items Sourced to Real Modals -->
             <a (click)="openWallet(); closeSidebar()" class="menu-item">
               <span class="item-icon icon icon-md"><svg viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
               <span class="item-text">Credits</span>
@@ -70,9 +67,7 @@ import { CreditService } from './services/credit';
           </div>
         </aside>
 
-        <!-- Main Content Area -->
         <div class="main-content">
-          <!-- Top Header Bar -->
           <header class="top-header">
             <div class="header-left">
               <button class="hamburger-btn" (click)="toggleSidebar($event)" aria-label="Toggle Sidebar" title="Navigation Menu">
@@ -92,7 +87,6 @@ import { CreditService } from './services/credit';
             </div>
             
             <div class="header-right">
-              <!-- Theme Toggle -->
               <button 
                 class="theme-toggle-btn" 
                 (click)="themeService.toggleTheme()" 
@@ -107,7 +101,6 @@ import { CreditService } from './services/credit';
                 </span>
               </button>
 
-              <!-- Notifications Bell & Dropdown -->
               <div class="notifications-container">
                 <button class="notifications-bell" (click)="toggleNotifications($event)" [attr.aria-expanded]="showNotifications">
                   <span class="icon icon-md"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
@@ -146,7 +139,6 @@ import { CreditService } from './services/credit';
                 }
               </div>
 
-              <!-- Profile Quickview -->
               <div class="profile-quickview" routerLink="/profile-setup">
                 <div class="avatar-small">
                   @if (userPhoto) {
@@ -163,15 +155,11 @@ import { CreditService } from './services/credit';
             </div>
           </header>
 
-          <!-- Dynamic Page Outlet -->
           <main class="content-body">
             <router-outlet></router-outlet>
           </main>
         </div>
 
-        <!-- ─── Dynamic Modal Overlays ─── -->
-
-        <!-- Wallet Modal -->
         @if (showWallet) {
           <div class="modal-overlay" (click)="closeAllModals()">
             <div class="modal-card" (click)="$event.stopPropagation()">
@@ -217,7 +205,6 @@ import { CreditService } from './services/credit';
           </div>
         }
 
-        <!-- Messages Modal -->
         @if (showMessages) {
           <div class="modal-overlay" (click)="closeAllModals()">
             <div class="modal-card" (click)="$event.stopPropagation()">
@@ -252,7 +239,6 @@ import { CreditService } from './services/credit';
           </div>
         }
 
-        <!-- Settings Modal -->
         @if (showSettings) {
           <div class="modal-overlay" (click)="closeAllModals()">
             <div class="modal-card" (click)="$event.stopPropagation()">
@@ -298,14 +284,12 @@ import { CreditService } from './services/credit';
 
       </div>
     } @else {
-      <!-- Clean Login / Register Canvas -->
       <div class="auth-layout">
         <router-outlet></router-outlet>
       </div>
     }
   `,
   styles: [`
-    // Sidebar Structure & Design
     .sidebar {
       width: 260px;
       background-color: var(--sidebar-bg);
@@ -315,14 +299,14 @@ import { CreditService } from './services/credit';
       height: 100vh;
       position: fixed;
       top: 0;
-      left: -280px; /* Hidden offscreen by default */
+      left: -280px;
       padding: 24px 16px;
       box-shadow: 4px 0 16px rgba(0,0,0,0.3);
       z-index: 1100;
       transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
       &.open {
-        left: 0; /* Slide in drawer */
+        left: 0;
       }
     }
 
@@ -434,7 +418,6 @@ import { CreditService } from './services/credit';
       color: #ef4444;
     }
 
-    // Top Header Styles
     .top-header {
       height: 70px;
       background-color: var(--surface);
@@ -755,7 +738,6 @@ import { CreditService } from './services/credit';
       color: var(--text-muted);
     }
 
-    // Modal Overlays Styles
     .modal-overlay {
       position: fixed;
       top: 0;
@@ -830,7 +812,6 @@ import { CreditService } from './services/credit';
       overflow-y: auto;
     }
 
-    // Modal Specific Bodies
     .wallet-balance-box {
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
       color: white;
@@ -932,7 +913,6 @@ import { CreditService } from './services/credit';
       color: var(--success);
     }
 
-    // Conversations lists styles
     .conversations-list {
       display: flex;
       flex-direction: column;
@@ -1005,7 +985,6 @@ import { CreditService } from './services/credit';
       background-color: var(--accent-hover);
     }
 
-    // Settings elements styles
     .settings-list {
       display: flex;
       flex-direction: column;
@@ -1080,12 +1059,10 @@ export class App implements OnInit {
   currentUserId = '';
   isSidebarOpen = false;
 
-  // Modal Control Flags
   showWallet = false;
   showMessages = false;
   showSettings = false;
 
-  // Modal lists
   transactionsList: any[] = [];
   conversationsList: any[] = [];
   credits = 0;
@@ -1104,12 +1081,10 @@ export class App implements OnInit {
   ) {}
 
   ngOnInit() {
-    // Watch for user data changes
     this.authService.currentUser$.subscribe(() => {
       this.updateUserDetails();
     });
 
-    // Watch for route/user modifications to fetch notifications/credits
     this.router.events.subscribe(() => {
       this.updateUserDetails();
     });
@@ -1133,7 +1108,6 @@ export class App implements OnInit {
           this.userPhoto = '';
         }
 
-        // Fetch actual sessions to build notifications list
         this.sessionService.getMySessions().subscribe({
           next: (sessions: any[]) => {
             this.compileNotifications(sessions, this.currentUserId);
@@ -1141,7 +1115,6 @@ export class App implements OnInit {
           error: (err) => console.error('Notification sessions load error:', err)
         });
 
-        // Pre-fetch wallet credits
         this.creditService.getMyCredits().subscribe({
           next: (res) => {
             this.credits = res.credits;
@@ -1209,13 +1182,11 @@ export class App implements OnInit {
       }
     });
 
-    // Sort by time descending
     this.notifications = list.sort((a, b) => b.time.getTime() - a.time.getTime());
     this.unreadCount = this.notifications.filter(n => !n.read).length;
     this.cdr.detectChanges();
   }
 
-  // Wallet overlays triggers
   openWallet() {
     this.showWallet = true;
     this.showMessages = false;
@@ -1240,7 +1211,6 @@ export class App implements OnInit {
     return isEarned ? tx.fromUserId?.name : tx.toUserId?.name;
   }
 
-  // Messages overlay triggers
   openMessages() {
     this.showMessages = true;
     this.showWallet = false;
@@ -1249,7 +1219,6 @@ export class App implements OnInit {
 
     this.sessionService.getMySessions().subscribe({
       next: (sessions: any[]) => {
-        // filter confirmed sessions that represent active conversation chat rooms
         this.conversationsList = sessions.filter(s => s.status === 'confirmed');
         this.cdr.detectChanges();
       },
@@ -1267,7 +1236,6 @@ export class App implements OnInit {
     this.router.navigate(['/session-room', sessionId]);
   }
 
-  // Settings overlay triggers
   openSettings() {
     this.showSettings = true;
     this.showWallet = false;

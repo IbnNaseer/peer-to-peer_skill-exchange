@@ -20,7 +20,6 @@ export class MySessions implements OnInit {
   isLoading = true;
   currentUserId = '';
 
-  // Confirmation form state
   sessionToConfirm: any = null;
   confirmDate = '';
   confirmTime = '';

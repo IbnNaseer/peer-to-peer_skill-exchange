@@ -3,8 +3,6 @@ import { authGuard, publicGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
-
-  // Public-only routes (redirect to dashboard if already logged in)
   {
     path: 'login',
     loadComponent: () => import('./pages/login/login').then(m => m.Login),
@@ -15,8 +13,6 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/register/register').then(m => m.Register),
     canActivate: [publicGuard]
   },
-
-  // Protected routes (redirect to login if not authenticated)
   {
     path: 'dashboard',
     loadComponent: () => import('./pages/dashboard/dashboard').then(m => m.Dashboard),

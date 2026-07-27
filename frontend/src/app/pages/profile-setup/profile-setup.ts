@@ -42,7 +42,6 @@ export class ProfileSetup implements OnInit {
       this.skillsHave = Array.isArray(user.skillsHave) ? user.skillsHave.join(', ') : '';
       this.skillsWant = Array.isArray(user.skillsWant) ? user.skillsWant.join(', ') : '';
 
-      // Resolve existing photo URL
       if (user.photo) {
         this.previewUrl = user.photo.startsWith('http') || user.photo.startsWith('data:')
           ? user.photo
@@ -56,7 +55,6 @@ export class ProfileSetup implements OnInit {
     if (input.files && input.files[0]) {
       const file = input.files[0];
 
-      // Validate file size on the client side (5MB)
       if (file.size > 5 * 1024 * 1024) {
         this.errorMessage = 'Image must be smaller than 5MB.';
         this.cdr.detectChanges();
@@ -65,7 +63,6 @@ export class ProfileSetup implements OnInit {
 
       this.selectedFile = file;
 
-      // Show a local preview while uploading
       const reader = new FileReader();
       reader.onload = () => {
         this.previewUrl = reader.result as string;
@@ -86,7 +83,6 @@ export class ProfileSetup implements OnInit {
     this.successMessage = '';
 
     if (this.selectedFile) {
-      // Step 1: upload the file, then save profile with the returned URL
       this.uploadService.uploadPhoto(this.selectedFile).subscribe({
         next: (res) => {
           this.updateProfile(res.photoUrl);
@@ -99,7 +95,6 @@ export class ProfileSetup implements OnInit {
         }
       });
     } else {
-      // No new photo selected — just update the profile text fields
       this.updateProfile(null);
     }
   }
@@ -120,7 +115,6 @@ export class ProfileSetup implements OnInit {
       next: (res: any) => {
         this.authService.saveUser(res);
         this.selectedFile = null;
-        // Update preview to full URL
         if (res.photo && !res.photo.startsWith('data:')) {
           this.previewUrl = `${this.BACKEND_URL}${res.photo}`;
         }

@@ -14,7 +14,6 @@ export const authGuard: CanActivateFn = () => {
   return false;
 };
 
-/** Prevents logged-in users from accessing login/register pages */
 export const publicGuard: CanActivateFn = () => {
   const authService = inject(AuthService);
   const router = inject(Router);
