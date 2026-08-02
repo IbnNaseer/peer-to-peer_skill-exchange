@@ -98,6 +98,15 @@
   margin: 24px 0;
 }
 
+.checklist-title {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent, #3b82f6);
+  margin-bottom: 2px;
+}
+
 .feature-item {
   display: flex;
   gap: 16px;

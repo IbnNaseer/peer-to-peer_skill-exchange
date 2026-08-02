@@ -6,14 +6,18 @@ function initDualDatabase(cloudUri) {
   if (!cloudUri) return;
 
   try {
-    cloudConn = mongoose.createConnection(cloudUri);
+    cloudConn = mongoose.createConnection(cloudUri, {
+      serverSelectionTimeoutMS: 2000,
+      connectTimeoutMS: 2000,
+      autoIndex: false
+    });
 
     cloudConn.on('connected', () => {
       console.log('Cloud Atlas background sync connected');
     });
 
     cloudConn.on('error', (err) => {
-      console.warn('Cloud Atlas sync warning:', err.message);
+      console.warn('Cloud Atlas sync offline / warning:', err.message);
     });
   } catch (err) {
     console.warn('Unable to initialize Cloud Atlas sync:', err.message);

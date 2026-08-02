@@ -1,6 +1,3 @@
-const dns = require('dns');
-dns.setServers(['8.8.8.8', '1.1.1.1']);
-
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
@@ -50,9 +47,9 @@ async function startServer() {
       console.log('Connected to primary MongoDB');
       initDualDatabase(process.env.CLOUD_MONGO_URI);
     } catch (primaryErr) {
-      console.warn(`Primary MongoDB connection failed (${primaryErr.message}). Using Cloud Atlas fallback...`);
+      console.warn(`Primary MongoDB connection failed (${primaryErr.message}). Attempting Cloud Atlas fallback...`);
       if (process.env.CLOUD_MONGO_URI) {
-        await mongoose.connect(process.env.CLOUD_MONGO_URI);
+        await mongoose.connect(process.env.CLOUD_MONGO_URI, { serverSelectionTimeoutMS: 3000 });
         console.log('Connected to Cloud Atlas MongoDB fallback');
       } else {
         throw primaryErr;
